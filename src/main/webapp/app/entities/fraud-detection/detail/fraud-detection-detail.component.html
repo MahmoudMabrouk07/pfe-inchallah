@@ -1,0 +1,58 @@
+<div class="d-flex justify-content-center">
+  <div class="col-8">
+    @if (fraudDetection(); as fraudDetectionRef) {
+      <div>
+        <h2 data-cy="fraudDetectionDetailsHeading"><span jhiTranslate="claimtechApp.fraudDetection.detail.title">Fraud Detection</span></h2>
+
+        <hr />
+
+        <jhi-alert-error />
+
+        <jhi-alert />
+
+        <dl class="row-md jh-entity-details">
+          <dt><span jhiTranslate="claimtechApp.fraudDetection.id">Id</span></dt>
+          <dd>
+            <span>{{ fraudDetectionRef.id }}</span>
+          </dd>
+          <dt><span jhiTranslate="claimtechApp.fraudDetection.model">Model</span></dt>
+          <dd>
+            <span>{{ fraudDetectionRef.model }}</span>
+          </dd>
+          <dt><span jhiTranslate="claimtechApp.fraudDetection.score">Score</span></dt>
+          <dd>
+            <span>{{ fraudDetectionRef.score }}</span>
+          </dd>
+          <dt><span jhiTranslate="claimtechApp.fraudDetection.detectionDate">Detection Date</span></dt>
+          <dd>
+            <span>{{ fraudDetectionRef.detectionDate | formatMediumDatetime }}</span>
+          </dd>
+          <dt><span jhiTranslate="claimtechApp.fraudDetection.riskLevel">Risk Level</span></dt>
+          <dd>
+            <span>{{ fraudDetectionRef.riskLevel }}</span>
+          </dd>
+          <dt><span jhiTranslate="claimtechApp.fraudDetection.details">Details</span></dt>
+          <dd>
+            <span>{{ fraudDetectionRef.details }}</span>
+          </dd>
+          <dt><span jhiTranslate="claimtechApp.fraudDetection.modelAI">Model AI</span></dt>
+          <dd>
+            @if (fraudDetection()!.modelAI) {
+              <div>
+                <a [routerLink]="['/model-ai', fraudDetection()!.modelAI?.id, 'view']">{{ fraudDetectionRef.modelAI?.id }}</a>
+              </div>
+            }
+          </dd>
+        </dl>
+
+        <button type="submit" (click)="previousState()" class="btn btn-info" data-cy="entityDetailsBackButton">
+          <fa-icon icon="arrow-left"></fa-icon>&nbsp;<span jhiTranslate="entity.action.back">Back</span>
+        </button>
+
+        <button type="button" [routerLink]="['/fraud-detection', fraudDetectionRef.id, 'edit']" class="btn btn-primary">
+          <fa-icon icon="pencil-alt"></fa-icon>&nbsp;<span jhiTranslate="entity.action.edit">Edit</span>
+        </button>
+      </div>
+    }
+  </div>
+</div>

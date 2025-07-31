@@ -1,0 +1,41 @@
+{
+  "annotations": {
+    "changelogDate": "20250731224404"
+  },
+  "applications": ["claimtech"],
+  "dto": "mapstruct",
+  "fields": [
+    {
+      "fieldName": "id",
+      "fieldType": "Long"
+    },
+    {
+      "fieldName": "fieldName",
+      "fieldType": "String",
+      "fieldValidateRules": ["required"]
+    },
+    {
+      "fieldName": "fieldType",
+      "fieldType": "String",
+      "fieldValidateRules": ["required"]
+    },
+    {
+      "fieldName": "regexValidation",
+      "fieldType": "String"
+    }
+  ],
+  "jpaMetamodelFiltering": true,
+  "name": "FieldTemplate",
+  "pagination": "pagination",
+  "relationships": [
+    {
+      "otherEntityName": "claimTemplate",
+      "otherEntityRelationshipName": "fieldTemplate",
+      "relationshipName": "claimTemplate",
+      "relationshipSide": "right",
+      "relationshipType": "many-to-one"
+    }
+  ],
+  "searchEngine": "no",
+  "service": "serviceImpl"
+}

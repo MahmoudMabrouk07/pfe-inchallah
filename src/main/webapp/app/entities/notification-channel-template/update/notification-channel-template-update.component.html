@@ -1,0 +1,134 @@
+<div class="d-flex justify-content-center">
+  <div class="col-8">
+    <form name="editForm" novalidate (ngSubmit)="save()" [formGroup]="editForm">
+      <h2
+        id="jhi-notification-channel-template-heading"
+        data-cy="NotificationChannelTemplateCreateUpdateHeading"
+        jhiTranslate="claimtechApp.notificationChannelTemplate.home.createOrEditLabel"
+      >
+        Create or edit a Notification Channel Template
+      </h2>
+
+      <div>
+        <jhi-alert-error />
+
+        @if (editForm.controls.id.value !== null) {
+          <div class="mb-3">
+            <label class="form-label" for="field_id" jhiTranslate="claimtechApp.notificationChannelTemplate.id">Id</label>
+            <input type="number" class="form-control" name="id" id="field_id" data-cy="id" formControlName="id" [readonly]="true" />
+          </div>
+        }
+
+        <div class="mb-3">
+          <label class="form-label" for="field_notificationId" jhiTranslate="claimtechApp.notificationChannelTemplate.notificationId"
+            >Notification Id</label
+          >
+          <input
+            type="number"
+            class="form-control"
+            name="notificationId"
+            id="field_notificationId"
+            data-cy="notificationId"
+            formControlName="notificationId"
+          />
+        </div>
+
+        <div class="mb-3">
+          <label
+            class="form-label"
+            for="field_channelNotificationId"
+            jhiTranslate="claimtechApp.notificationChannelTemplate.channelNotificationId"
+            >Channel Notification Id</label
+          >
+          <input
+            type="number"
+            class="form-control"
+            name="channelNotificationId"
+            id="field_channelNotificationId"
+            data-cy="channelNotificationId"
+            formControlName="channelNotificationId"
+          />
+        </div>
+
+        <div class="mb-3">
+          <label
+            class="form-label"
+            for="field_notificationChannel"
+            jhiTranslate="claimtechApp.notificationChannelTemplate.notificationChannel"
+            >Notification Channel</label
+          >
+          <select
+            class="form-control"
+            id="field_notificationChannel"
+            data-cy="notificationChannel"
+            name="notificationChannel"
+            formControlName="notificationChannel"
+            [compareWith]="compareNotificationChannel"
+          >
+            <option [ngValue]="null"></option>
+            @for (notificationChannelOption of notificationChannelsSharedCollection; track $index) {
+              <option [ngValue]="notificationChannelOption">{{ notificationChannelOption.id }}</option>
+            }
+          </select>
+        </div>
+
+        <div class="mb-3">
+          <label
+            class="form-label"
+            for="field_templateNotification"
+            jhiTranslate="claimtechApp.notificationChannelTemplate.templateNotification"
+            >Template Notification</label
+          >
+          <select
+            class="form-control"
+            id="field_templateNotification"
+            data-cy="templateNotification"
+            name="templateNotification"
+            formControlName="templateNotification"
+            [compareWith]="compareTemplateNotification"
+          >
+            <option [ngValue]="null"></option>
+            @for (templateNotificationOption of templateNotificationsSharedCollection; track $index) {
+              <option [ngValue]="templateNotificationOption">{{ templateNotificationOption.id }}</option>
+            }
+          </select>
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label" for="field_claimNotification" jhiTranslate="claimtechApp.notificationChannelTemplate.claimNotification"
+            >Claim Notification</label
+          >
+          <select
+            class="form-control"
+            id="field_claimNotification"
+            data-cy="claimNotification"
+            name="claimNotification"
+            formControlName="claimNotification"
+            [compareWith]="compareClaimNotification"
+          >
+            <option [ngValue]="null"></option>
+            @for (claimNotificationOption of claimNotificationsSharedCollection; track $index) {
+              <option [ngValue]="claimNotificationOption">{{ claimNotificationOption.id }}</option>
+            }
+          </select>
+        </div>
+      </div>
+
+      <div>
+        <button type="button" id="cancel-save" data-cy="entityCreateCancelButton" class="btn btn-secondary" (click)="previousState()">
+          <fa-icon icon="ban"></fa-icon>&nbsp;<span jhiTranslate="entity.action.cancel">Cancel</span>
+        </button>
+
+        <button
+          type="submit"
+          id="save-entity"
+          data-cy="entityCreateSaveButton"
+          [disabled]="editForm.invalid || isSaving"
+          class="btn btn-primary"
+        >
+          <fa-icon icon="save"></fa-icon>&nbsp;<span jhiTranslate="entity.action.save">Save</span>
+        </button>
+      </div>
+    </form>
+  </div>
+</div>

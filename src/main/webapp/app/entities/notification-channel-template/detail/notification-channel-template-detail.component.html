@@ -1,0 +1,74 @@
+<div class="d-flex justify-content-center">
+  <div class="col-8">
+    @if (notificationChannelTemplate(); as notificationChannelTemplateRef) {
+      <div>
+        <h2 data-cy="notificationChannelTemplateDetailsHeading">
+          <span jhiTranslate="claimtechApp.notificationChannelTemplate.detail.title">Notification Channel Template</span>
+        </h2>
+
+        <hr />
+
+        <jhi-alert-error />
+
+        <jhi-alert />
+
+        <dl class="row-md jh-entity-details">
+          <dt><span jhiTranslate="claimtechApp.notificationChannelTemplate.id">Id</span></dt>
+          <dd>
+            <span>{{ notificationChannelTemplateRef.id }}</span>
+          </dd>
+          <dt><span jhiTranslate="claimtechApp.notificationChannelTemplate.notificationId">Notification Id</span></dt>
+          <dd>
+            <span>{{ notificationChannelTemplateRef.notificationId }}</span>
+          </dd>
+          <dt><span jhiTranslate="claimtechApp.notificationChannelTemplate.channelNotificationId">Channel Notification Id</span></dt>
+          <dd>
+            <span>{{ notificationChannelTemplateRef.channelNotificationId }}</span>
+          </dd>
+          <dt><span jhiTranslate="claimtechApp.notificationChannelTemplate.notificationChannel">Notification Channel</span></dt>
+          <dd>
+            @if (notificationChannelTemplate()!.notificationChannel) {
+              <div>
+                <a [routerLink]="['/notification-channel', notificationChannelTemplate()!.notificationChannel?.id, 'view']">{{
+                  notificationChannelTemplateRef.notificationChannel?.id
+                }}</a>
+              </div>
+            }
+          </dd>
+          <dt><span jhiTranslate="claimtechApp.notificationChannelTemplate.templateNotification">Template Notification</span></dt>
+          <dd>
+            @if (notificationChannelTemplate()!.templateNotification) {
+              <div>
+                <a [routerLink]="['/template-notification', notificationChannelTemplate()!.templateNotification?.id, 'view']">{{
+                  notificationChannelTemplateRef.templateNotification?.id
+                }}</a>
+              </div>
+            }
+          </dd>
+          <dt><span jhiTranslate="claimtechApp.notificationChannelTemplate.claimNotification">Claim Notification</span></dt>
+          <dd>
+            @if (notificationChannelTemplate()!.claimNotification) {
+              <div>
+                <a [routerLink]="['/claim-notification', notificationChannelTemplate()!.claimNotification?.id, 'view']">{{
+                  notificationChannelTemplateRef.claimNotification?.id
+                }}</a>
+              </div>
+            }
+          </dd>
+        </dl>
+
+        <button type="submit" (click)="previousState()" class="btn btn-info" data-cy="entityDetailsBackButton">
+          <fa-icon icon="arrow-left"></fa-icon>&nbsp;<span jhiTranslate="entity.action.back">Back</span>
+        </button>
+
+        <button
+          type="button"
+          [routerLink]="['/notification-channel-template', notificationChannelTemplateRef.id, 'edit']"
+          class="btn btn-primary"
+        >
+          <fa-icon icon="pencil-alt"></fa-icon>&nbsp;<span jhiTranslate="entity.action.edit">Edit</span>
+        </button>
+      </div>
+    }
+  </div>
+</div>

@@ -1,0 +1,134 @@
+<div class="d-flex justify-content-center">
+  <div class="col-8">
+    <form name="editForm" novalidate (ngSubmit)="save()" [formGroup]="editForm">
+      <h2 id="jhi-document-heading" data-cy="DocumentCreateUpdateHeading" jhiTranslate="claimtechApp.document.home.createOrEditLabel">
+        Create or edit a Document
+      </h2>
+
+      <div>
+        <jhi-alert-error />
+
+        @if (editForm.controls.id.value !== null) {
+          <div class="mb-3">
+            <label class="form-label" for="field_id" jhiTranslate="claimtechApp.document.id">Id</label>
+            <input type="number" class="form-control" name="id" id="field_id" data-cy="id" formControlName="id" [readonly]="true" />
+          </div>
+        }
+
+        @let fileNameRef = editForm.get('fileName')!;
+        <div class="mb-3">
+          <label class="form-label" for="field_fileName" jhiTranslate="claimtechApp.document.fileName">File Name</label>
+          <input type="text" class="form-control" name="fileName" id="field_fileName" data-cy="fileName" formControlName="fileName" />
+          @if (fileNameRef.invalid && (fileNameRef.dirty || fileNameRef.touched)) {
+            <div>
+              @if (editForm.get('fileName')?.errors?.required) {
+                <small class="form-text text-danger" jhiTranslate="entity.validation.required">This field is required.</small>
+              }
+            </div>
+          }
+        </div>
+
+        @let typeRef = editForm.get('type')!;
+        <div class="mb-3">
+          <label class="form-label" for="field_type" jhiTranslate="claimtechApp.document.type">Type</label>
+          <input type="text" class="form-control" name="type" id="field_type" data-cy="type" formControlName="type" />
+          @if (typeRef.invalid && (typeRef.dirty || typeRef.touched)) {
+            <div>
+              @if (editForm.get('type')?.errors?.required) {
+                <small class="form-text text-danger" jhiTranslate="entity.validation.required">This field is required.</small>
+              }
+            </div>
+          }
+        </div>
+
+        @let linkRef = editForm.get('link')!;
+        <div class="mb-3">
+          <label class="form-label" for="field_link" jhiTranslate="claimtechApp.document.link">Link</label>
+          <input type="text" class="form-control" name="link" id="field_link" data-cy="link" formControlName="link" />
+          @if (linkRef.invalid && (linkRef.dirty || linkRef.touched)) {
+            <div>
+              @if (editForm.get('link')?.errors?.required) {
+                <small class="form-text text-danger" jhiTranslate="entity.validation.required">This field is required.</small>
+              }
+            </div>
+          }
+        </div>
+
+        @let dateUploadRef = editForm.get('dateUpload')!;
+        <div class="mb-3">
+          <label class="form-label" for="field_dateUpload" jhiTranslate="claimtechApp.document.dateUpload">Date Upload</label>
+          <div class="d-flex">
+            <input
+              id="field_dateUpload"
+              data-cy="dateUpload"
+              type="datetime-local"
+              class="form-control"
+              name="dateUpload"
+              formControlName="dateUpload"
+              placeholder="YYYY-MM-DD HH:mm"
+            />
+          </div>
+          @if (dateUploadRef.invalid && (dateUploadRef.dirty || dateUploadRef.touched)) {
+            <div>
+              @if (editForm.get('dateUpload')?.errors?.required) {
+                <small class="form-text text-danger" jhiTranslate="entity.validation.required">This field is required.</small>
+              }
+              <small
+                class="form-text text-danger"
+                [hidden]="!editForm.get('dateUpload')?.errors?.datetimelocal"
+                jhiTranslate="entity.validation.datetimelocal"
+                >This field should be a date and time.</small
+              >
+            </div>
+          }
+        </div>
+
+        @let uploadedByRef = editForm.get('uploadedBy')!;
+        <div class="mb-3">
+          <label class="form-label" for="field_uploadedBy" jhiTranslate="claimtechApp.document.uploadedBy">Uploaded By</label>
+          <input
+            type="text"
+            class="form-control"
+            name="uploadedBy"
+            id="field_uploadedBy"
+            data-cy="uploadedBy"
+            formControlName="uploadedBy"
+          />
+          @if (uploadedByRef.invalid && (uploadedByRef.dirty || uploadedByRef.touched)) {
+            <div>
+              @if (editForm.get('uploadedBy')?.errors?.required) {
+                <small class="form-text text-danger" jhiTranslate="entity.validation.required">This field is required.</small>
+              }
+            </div>
+          }
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label" for="field_claim" jhiTranslate="claimtechApp.document.claim">Claim</label>
+          <select class="form-control" id="field_claim" data-cy="claim" name="claim" formControlName="claim" [compareWith]="compareClaim">
+            <option [ngValue]="null"></option>
+            @for (claimOption of claimsSharedCollection; track $index) {
+              <option [ngValue]="claimOption">{{ claimOption.id }}</option>
+            }
+          </select>
+        </div>
+      </div>
+
+      <div>
+        <button type="button" id="cancel-save" data-cy="entityCreateCancelButton" class="btn btn-secondary" (click)="previousState()">
+          <fa-icon icon="ban"></fa-icon>&nbsp;<span jhiTranslate="entity.action.cancel">Cancel</span>
+        </button>
+
+        <button
+          type="submit"
+          id="save-entity"
+          data-cy="entityCreateSaveButton"
+          [disabled]="editForm.invalid || isSaving"
+          class="btn btn-primary"
+        >
+          <fa-icon icon="save"></fa-icon>&nbsp;<span jhiTranslate="entity.action.save">Save</span>
+        </button>
+      </div>
+    </form>
+  </div>
+</div>

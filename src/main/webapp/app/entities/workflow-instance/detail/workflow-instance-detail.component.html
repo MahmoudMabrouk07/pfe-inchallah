@@ -1,0 +1,56 @@
+<div class="d-flex justify-content-center">
+  <div class="col-8">
+    @if (workflowInstance(); as workflowInstanceRef) {
+      <div>
+        <h2 data-cy="workflowInstanceDetailsHeading">
+          <span jhiTranslate="claimtechApp.workflowInstance.detail.title">Workflow Instance</span>
+        </h2>
+
+        <hr />
+
+        <jhi-alert-error />
+
+        <jhi-alert />
+
+        <dl class="row-md jh-entity-details">
+          <dt><span jhiTranslate="claimtechApp.workflowInstance.id">Id</span></dt>
+          <dd>
+            <span>{{ workflowInstanceRef.id }}</span>
+          </dd>
+          <dt><span jhiTranslate="claimtechApp.workflowInstance.currentStep">Current Step</span></dt>
+          <dd>
+            <span>{{ workflowInstanceRef.currentStep }}</span>
+          </dd>
+          <dt><span jhiTranslate="claimtechApp.workflowInstance.startDate">Start Date</span></dt>
+          <dd>
+            <span>{{ workflowInstanceRef.startDate | formatMediumDatetime }}</span>
+          </dd>
+          <dt><span jhiTranslate="claimtechApp.workflowInstance.endDate">End Date</span></dt>
+          <dd>
+            <span>{{ workflowInstanceRef.endDate | formatMediumDatetime }}</span>
+          </dd>
+          <dt><span jhiTranslate="claimtechApp.workflowInstance.description">Description</span></dt>
+          <dd>
+            <span>{{ workflowInstanceRef.description }}</span>
+          </dd>
+          <dt><span jhiTranslate="claimtechApp.workflowInstance.claim">Claim</span></dt>
+          <dd>
+            @if (workflowInstance()!.claim) {
+              <div>
+                <a [routerLink]="['/claim', workflowInstance()!.claim?.id, 'view']">{{ workflowInstanceRef.claim?.id }}</a>
+              </div>
+            }
+          </dd>
+        </dl>
+
+        <button type="submit" (click)="previousState()" class="btn btn-info" data-cy="entityDetailsBackButton">
+          <fa-icon icon="arrow-left"></fa-icon>&nbsp;<span jhiTranslate="entity.action.back">Back</span>
+        </button>
+
+        <button type="button" [routerLink]="['/workflow-instance', workflowInstanceRef.id, 'edit']" class="btn btn-primary">
+          <fa-icon icon="pencil-alt"></fa-icon>&nbsp;<span jhiTranslate="entity.action.edit">Edit</span>
+        </button>
+      </div>
+    }
+  </div>
+</div>

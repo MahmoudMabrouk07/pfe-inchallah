@@ -1,0 +1,27 @@
+{
+  "claimtechApp": {
+    "gate": {
+      "home": {
+        "title": "Gates",
+        "refreshListLabel": "Refresh list",
+        "createLabel": "Create a new Gate",
+        "createOrEditLabel": "Create or edit a Gate",
+        "notFound": "No Gates found"
+      },
+      "created": "A new Gate is created with identifier {{ param }}",
+      "updated": "A Gate is updated with identifier {{ param }}",
+      "deleted": "A Gate is deleted with identifier {{ param }}",
+      "delete": {
+        "question": "Are you sure you want to delete Gate {{ id }}?"
+      },
+      "detail": {
+        "title": "Gate"
+      },
+      "id": "Id",
+      "condition": "Condition",
+      "actionSiVrai": "Action Si Vrai",
+      "actionSiFaux": "Action Si Faux",
+      "workflowInstance": "Workflow Instance"
+    }
+  }
+}

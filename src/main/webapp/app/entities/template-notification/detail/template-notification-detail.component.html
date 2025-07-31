@@ -1,0 +1,40 @@
+<div class="d-flex justify-content-center">
+  <div class="col-8">
+    @if (templateNotification(); as templateNotificationRef) {
+      <div>
+        <h2 data-cy="templateNotificationDetailsHeading">
+          <span jhiTranslate="claimtechApp.templateNotification.detail.title">Template Notification</span>
+        </h2>
+
+        <hr />
+
+        <jhi-alert-error />
+
+        <jhi-alert />
+
+        <dl class="row-md jh-entity-details">
+          <dt><span jhiTranslate="claimtechApp.templateNotification.id">Id</span></dt>
+          <dd>
+            <span>{{ templateNotificationRef.id }}</span>
+          </dd>
+          <dt><span jhiTranslate="claimtechApp.templateNotification.name">Name</span></dt>
+          <dd>
+            <span>{{ templateNotificationRef.name }}</span>
+          </dd>
+          <dt><span jhiTranslate="claimtechApp.templateNotification.type">Type</span></dt>
+          <dd>
+            <span>{{ templateNotificationRef.type }}</span>
+          </dd>
+        </dl>
+
+        <button type="submit" (click)="previousState()" class="btn btn-info" data-cy="entityDetailsBackButton">
+          <fa-icon icon="arrow-left"></fa-icon>&nbsp;<span jhiTranslate="entity.action.back">Back</span>
+        </button>
+
+        <button type="button" [routerLink]="['/template-notification', templateNotificationRef.id, 'edit']" class="btn btn-primary">
+          <fa-icon icon="pencil-alt"></fa-icon>&nbsp;<span jhiTranslate="entity.action.edit">Edit</span>
+        </button>
+      </div>
+    }
+  </div>
+</div>

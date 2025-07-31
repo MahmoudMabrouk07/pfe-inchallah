@@ -1,0 +1,52 @@
+<div class="d-flex justify-content-center">
+  <div class="col-8">
+    @if (fieldTemplate(); as fieldTemplateRef) {
+      <div>
+        <h2 data-cy="fieldTemplateDetailsHeading"><span jhiTranslate="claimtechApp.fieldTemplate.detail.title">Field Template</span></h2>
+
+        <hr />
+
+        <jhi-alert-error />
+
+        <jhi-alert />
+
+        <dl class="row-md jh-entity-details">
+          <dt><span jhiTranslate="claimtechApp.fieldTemplate.id">Id</span></dt>
+          <dd>
+            <span>{{ fieldTemplateRef.id }}</span>
+          </dd>
+          <dt><span jhiTranslate="claimtechApp.fieldTemplate.fieldName">Field Name</span></dt>
+          <dd>
+            <span>{{ fieldTemplateRef.fieldName }}</span>
+          </dd>
+          <dt><span jhiTranslate="claimtechApp.fieldTemplate.fieldType">Field Type</span></dt>
+          <dd>
+            <span>{{ fieldTemplateRef.fieldType }}</span>
+          </dd>
+          <dt><span jhiTranslate="claimtechApp.fieldTemplate.regexValidation">Regex Validation</span></dt>
+          <dd>
+            <span>{{ fieldTemplateRef.regexValidation }}</span>
+          </dd>
+          <dt><span jhiTranslate="claimtechApp.fieldTemplate.claimTemplate">Claim Template</span></dt>
+          <dd>
+            @if (fieldTemplate()!.claimTemplate) {
+              <div>
+                <a [routerLink]="['/claim-template', fieldTemplate()!.claimTemplate?.id, 'view']">{{
+                  fieldTemplateRef.claimTemplate?.id
+                }}</a>
+              </div>
+            }
+          </dd>
+        </dl>
+
+        <button type="submit" (click)="previousState()" class="btn btn-info" data-cy="entityDetailsBackButton">
+          <fa-icon icon="arrow-left"></fa-icon>&nbsp;<span jhiTranslate="entity.action.back">Back</span>
+        </button>
+
+        <button type="button" [routerLink]="['/field-template', fieldTemplateRef.id, 'edit']" class="btn btn-primary">
+          <fa-icon icon="pencil-alt"></fa-icon>&nbsp;<span jhiTranslate="entity.action.edit">Edit</span>
+        </button>
+      </div>
+    }
+  </div>
+</div>

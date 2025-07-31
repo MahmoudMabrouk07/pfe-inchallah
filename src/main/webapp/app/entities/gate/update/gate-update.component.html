@@ -1,0 +1,106 @@
+<div class="d-flex justify-content-center">
+  <div class="col-8">
+    <form name="editForm" novalidate (ngSubmit)="save()" [formGroup]="editForm">
+      <h2 id="jhi-gate-heading" data-cy="GateCreateUpdateHeading" jhiTranslate="claimtechApp.gate.home.createOrEditLabel">
+        Create or edit a Gate
+      </h2>
+
+      <div>
+        <jhi-alert-error />
+
+        @if (editForm.controls.id.value !== null) {
+          <div class="mb-3">
+            <label class="form-label" for="field_id" jhiTranslate="claimtechApp.gate.id">Id</label>
+            <input type="number" class="form-control" name="id" id="field_id" data-cy="id" formControlName="id" [readonly]="true" />
+          </div>
+        }
+
+        @let conditionRef = editForm.get('condition')!;
+        <div class="mb-3">
+          <label class="form-label" for="field_condition" jhiTranslate="claimtechApp.gate.condition">Condition</label>
+          <input type="text" class="form-control" name="condition" id="field_condition" data-cy="condition" formControlName="condition" />
+          @if (conditionRef.invalid && (conditionRef.dirty || conditionRef.touched)) {
+            <div>
+              @if (editForm.get('condition')?.errors?.required) {
+                <small class="form-text text-danger" jhiTranslate="entity.validation.required">This field is required.</small>
+              }
+            </div>
+          }
+        </div>
+
+        @let actionSiVraiRef = editForm.get('actionSiVrai')!;
+        <div class="mb-3">
+          <label class="form-label" for="field_actionSiVrai" jhiTranslate="claimtechApp.gate.actionSiVrai">Action Si Vrai</label>
+          <input
+            type="text"
+            class="form-control"
+            name="actionSiVrai"
+            id="field_actionSiVrai"
+            data-cy="actionSiVrai"
+            formControlName="actionSiVrai"
+          />
+          @if (actionSiVraiRef.invalid && (actionSiVraiRef.dirty || actionSiVraiRef.touched)) {
+            <div>
+              @if (editForm.get('actionSiVrai')?.errors?.required) {
+                <small class="form-text text-danger" jhiTranslate="entity.validation.required">This field is required.</small>
+              }
+            </div>
+          }
+        </div>
+
+        @let actionSiFauxRef = editForm.get('actionSiFaux')!;
+        <div class="mb-3">
+          <label class="form-label" for="field_actionSiFaux" jhiTranslate="claimtechApp.gate.actionSiFaux">Action Si Faux</label>
+          <input
+            type="text"
+            class="form-control"
+            name="actionSiFaux"
+            id="field_actionSiFaux"
+            data-cy="actionSiFaux"
+            formControlName="actionSiFaux"
+          />
+          @if (actionSiFauxRef.invalid && (actionSiFauxRef.dirty || actionSiFauxRef.touched)) {
+            <div>
+              @if (editForm.get('actionSiFaux')?.errors?.required) {
+                <small class="form-text text-danger" jhiTranslate="entity.validation.required">This field is required.</small>
+              }
+            </div>
+          }
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label" for="field_workflowInstance" jhiTranslate="claimtechApp.gate.workflowInstance">Workflow Instance</label>
+          <select
+            class="form-control"
+            id="field_workflowInstance"
+            data-cy="workflowInstance"
+            name="workflowInstance"
+            formControlName="workflowInstance"
+            [compareWith]="compareWorkflowInstance"
+          >
+            <option [ngValue]="null"></option>
+            @for (workflowInstanceOption of workflowInstancesSharedCollection; track $index) {
+              <option [ngValue]="workflowInstanceOption">{{ workflowInstanceOption.id }}</option>
+            }
+          </select>
+        </div>
+      </div>
+
+      <div>
+        <button type="button" id="cancel-save" data-cy="entityCreateCancelButton" class="btn btn-secondary" (click)="previousState()">
+          <fa-icon icon="ban"></fa-icon>&nbsp;<span jhiTranslate="entity.action.cancel">Cancel</span>
+        </button>
+
+        <button
+          type="submit"
+          id="save-entity"
+          data-cy="entityCreateSaveButton"
+          [disabled]="editForm.invalid || isSaving"
+          class="btn btn-primary"
+        >
+          <fa-icon icon="save"></fa-icon>&nbsp;<span jhiTranslate="entity.action.save">Save</span>
+        </button>
+      </div>
+    </form>
+  </div>
+</div>

@@ -1,0 +1,134 @@
+<div>
+  <h2 id="page-heading" data-cy="GateHeading">
+    <span jhiTranslate="claimtechApp.gate.home.title">Gates</span>
+
+    <div class="d-flex justify-content-end">
+      <button class="btn btn-info me-2" (click)="load()" [disabled]="isLoading">
+        <fa-icon icon="sync" [animation]="isLoading ? 'spin' : undefined"></fa-icon>
+        <span jhiTranslate="claimtechApp.gate.home.refreshListLabel">Refresh list</span>
+      </button>
+
+      <button
+        id="jh-create-entity"
+        data-cy="entityCreateButton"
+        class="btn btn-primary jh-create-entity create-gate"
+        [routerLink]="['/gate/new']"
+      >
+        <fa-icon icon="plus"></fa-icon>
+        <span jhiTranslate="claimtechApp.gate.home.createLabel">Create a new Gate</span>
+      </button>
+    </div>
+  </h2>
+
+  <jhi-alert-error />
+
+  <jhi-alert />
+
+  <jhi-filter [filters]="filters" />
+
+  @if (gates().length === 0) {
+    <div class="alert alert-warning" id="no-result">
+      <span jhiTranslate="claimtechApp.gate.home.notFound">No Gates found</span>
+    </div>
+  } @else {
+    <div class="table-responsive table-entities" id="entities">
+      <table class="table table-striped" aria-describedby="page-heading">
+        <thead>
+          <tr jhiSort [(sortState)]="sortState" (sortChange)="navigateToWithComponentValues($event)">
+            <th scope="col" jhiSortBy="id">
+              <div class="d-flex">
+                <span jhiTranslate="claimtechApp.gate.id">Id</span>
+
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="condition">
+              <div class="d-flex">
+                <span jhiTranslate="claimtechApp.gate.condition">Condition</span>
+
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="actionSiVrai">
+              <div class="d-flex">
+                <span jhiTranslate="claimtechApp.gate.actionSiVrai">Action Si Vrai</span>
+
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="actionSiFaux">
+              <div class="d-flex">
+                <span jhiTranslate="claimtechApp.gate.actionSiFaux">Action Si Faux</span>
+
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="workflowInstance.id">
+              <div class="d-flex">
+                <span jhiTranslate="claimtechApp.gate.workflowInstance">Workflow Instance</span>
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col"></th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (gate of gates(); track trackId(gate)) {
+            <tr data-cy="entityTable">
+              <td>
+                <a [routerLink]="['/gate', gate.id, 'view']">{{ gate.id }}</a>
+              </td>
+              <td>{{ gate.condition }}</td>
+              <td>{{ gate.actionSiVrai }}</td>
+              <td>{{ gate.actionSiFaux }}</td>
+              <td>
+                @if (gate.workflowInstance) {
+                  <div>
+                    <a [routerLink]="['/workflow-instance', gate.workflowInstance.id, 'view']">{{ gate.workflowInstance.id }}</a>
+                  </div>
+                }
+              </td>
+              <td class="text-end">
+                <div class="btn-group">
+                  <a [routerLink]="['/gate', gate.id, 'view']" class="btn btn-info btn-sm" data-cy="entityDetailsButton">
+                    <fa-icon icon="eye"></fa-icon>
+                    <span class="d-none d-md-inline" jhiTranslate="entity.action.view">View</span>
+                  </a>
+
+                  <a [routerLink]="['/gate', gate.id, 'edit']" class="btn btn-primary btn-sm" data-cy="entityEditButton">
+                    <fa-icon icon="pencil-alt"></fa-icon>
+                    <span class="d-none d-md-inline" jhiTranslate="entity.action.edit">Edit</span>
+                  </a>
+
+                  <button type="submit" (click)="delete(gate)" class="btn btn-danger btn-sm" data-cy="entityDeleteButton">
+                    <fa-icon icon="times"></fa-icon>
+                    <span class="d-none d-md-inline" jhiTranslate="entity.action.delete">Delete</span>
+                  </button>
+                </div>
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  }
+  @if (gates().length > 0) {
+    <div>
+      <div class="d-flex justify-content-center">
+        <jhi-item-count [params]="{ page: page, totalItems: totalItems, itemsPerPage: itemsPerPage }" />
+      </div>
+
+      <div class="d-flex justify-content-center">
+        <ngb-pagination
+          [collectionSize]="totalItems"
+          [page]="page"
+          [pageSize]="itemsPerPage"
+          [maxSize]="5"
+          [rotate]="true"
+          [boundaryLinks]="true"
+          (pageChange)="navigateToPage($event)"
+        ></ngb-pagination>
+      </div>
+    </div>
+  }
+</div>

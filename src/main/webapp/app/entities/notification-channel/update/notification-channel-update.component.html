@@ -1,0 +1,103 @@
+<div class="d-flex justify-content-center">
+  <div class="col-8">
+    <form name="editForm" novalidate (ngSubmit)="save()" [formGroup]="editForm">
+      <h2
+        id="jhi-notification-channel-heading"
+        data-cy="NotificationChannelCreateUpdateHeading"
+        jhiTranslate="claimtechApp.notificationChannel.home.createOrEditLabel"
+      >
+        Create or edit a Notification Channel
+      </h2>
+
+      <div>
+        <jhi-alert-error />
+
+        @if (editForm.controls.id.value !== null) {
+          <div class="mb-3">
+            <label class="form-label" for="field_id" jhiTranslate="claimtechApp.notificationChannel.id">Id</label>
+            <input type="number" class="form-control" name="id" id="field_id" data-cy="id" formControlName="id" [readonly]="true" />
+          </div>
+        }
+
+        @let notificationTypeRef = editForm.get('notificationType')!;
+        <div class="mb-3">
+          <label class="form-label" for="field_notificationType" jhiTranslate="claimtechApp.notificationChannel.notificationType"
+            >Notification Type</label
+          >
+          <input
+            type="text"
+            class="form-control"
+            name="notificationType"
+            id="field_notificationType"
+            data-cy="notificationType"
+            formControlName="notificationType"
+          />
+          @if (notificationTypeRef.invalid && (notificationTypeRef.dirty || notificationTypeRef.touched)) {
+            <div>
+              @if (editForm.get('notificationType')?.errors?.required) {
+                <small class="form-text text-danger" jhiTranslate="entity.validation.required">This field is required.</small>
+              }
+            </div>
+          }
+        </div>
+
+        @let configurationRef = editForm.get('configuration')!;
+        <div class="mb-3">
+          <label class="form-label" for="field_configuration" jhiTranslate="claimtechApp.notificationChannel.configuration"
+            >Configuration</label
+          >
+          <input
+            type="text"
+            class="form-control"
+            name="configuration"
+            id="field_configuration"
+            data-cy="configuration"
+            formControlName="configuration"
+          />
+          @if (configurationRef.invalid && (configurationRef.dirty || configurationRef.touched)) {
+            <div>
+              @if (editForm.get('configuration')?.errors?.required) {
+                <small class="form-text text-danger" jhiTranslate="entity.validation.required">This field is required.</small>
+              }
+            </div>
+          }
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label" for="field_templateNotification" jhiTranslate="claimtechApp.notificationChannel.templateNotification"
+            >Template Notification</label
+          >
+          <select
+            class="form-control"
+            id="field_templateNotification"
+            data-cy="templateNotification"
+            name="templateNotification"
+            formControlName="templateNotification"
+            [compareWith]="compareTemplateNotification"
+          >
+            <option [ngValue]="null"></option>
+            @for (templateNotificationOption of templateNotificationsSharedCollection; track $index) {
+              <option [ngValue]="templateNotificationOption">{{ templateNotificationOption.id }}</option>
+            }
+          </select>
+        </div>
+      </div>
+
+      <div>
+        <button type="button" id="cancel-save" data-cy="entityCreateCancelButton" class="btn btn-secondary" (click)="previousState()">
+          <fa-icon icon="ban"></fa-icon>&nbsp;<span jhiTranslate="entity.action.cancel">Cancel</span>
+        </button>
+
+        <button
+          type="submit"
+          id="save-entity"
+          data-cy="entityCreateSaveButton"
+          [disabled]="editForm.invalid || isSaving"
+          class="btn btn-primary"
+        >
+          <fa-icon icon="save"></fa-icon>&nbsp;<span jhiTranslate="entity.action.save">Save</span>
+        </button>
+      </div>
+    </form>
+  </div>
+</div>

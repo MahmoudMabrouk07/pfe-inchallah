@@ -1,0 +1,39 @@
+{
+  "claimtechApp": {
+    "claim": {
+      "home": {
+        "title": "Claims",
+        "refreshListLabel": "Refresh list",
+        "createLabel": "Create a new Claim",
+        "createOrEditLabel": "Create or edit a Claim",
+        "notFound": "No Claims found"
+      },
+      "created": "A new Claim is created with identifier {{ param }}",
+      "updated": "A Claim is updated with identifier {{ param }}",
+      "deleted": "A Claim is deleted with identifier {{ param }}",
+      "delete": {
+        "question": "Are you sure you want to delete Claim {{ id }}?"
+      },
+      "detail": {
+        "title": "Claim"
+      },
+      "id": "Id",
+      "title": "Title",
+      "description": "Description",
+      "priority": "Priority",
+      "status": "Status",
+      "type": "Type",
+      "submissionDate": "Submission Date",
+      "resolutionDate": "Resolution Date",
+      "fraudConfirmed": "Fraud Confirmed",
+      "claimTemplate": "Claim Template",
+      "document": "Document",
+      "claimNotification": "Claim Notification",
+      "customer": "Customer",
+      "agent": "Agent",
+      "administrator": "Administrator",
+      "modelAI": "Model AI",
+      "workflowInstance": "Workflow Instance"
+    }
+  }
+}

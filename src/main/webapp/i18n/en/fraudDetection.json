@@ -1,0 +1,29 @@
+{
+  "claimtechApp": {
+    "fraudDetection": {
+      "home": {
+        "title": "Fraud Detections",
+        "refreshListLabel": "Refresh list",
+        "createLabel": "Create a new Fraud Detection",
+        "createOrEditLabel": "Create or edit a Fraud Detection",
+        "notFound": "No Fraud Detections found"
+      },
+      "created": "A new Fraud Detection is created with identifier {{ param }}",
+      "updated": "A Fraud Detection is updated with identifier {{ param }}",
+      "deleted": "A Fraud Detection is deleted with identifier {{ param }}",
+      "delete": {
+        "question": "Are you sure you want to delete Fraud Detection {{ id }}?"
+      },
+      "detail": {
+        "title": "Fraud Detection"
+      },
+      "id": "Id",
+      "model": "Model",
+      "score": "Score",
+      "detectionDate": "Detection Date",
+      "riskLevel": "Risk Level",
+      "details": "Details",
+      "modelAI": "Model AI"
+    }
+  }
+}

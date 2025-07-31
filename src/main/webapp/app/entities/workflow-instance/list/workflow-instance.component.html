@@ -1,0 +1,180 @@
+<div>
+  <h2 id="page-heading" data-cy="WorkflowInstanceHeading">
+    <span jhiTranslate="claimtechApp.workflowInstance.home.title">Workflow Instances</span>
+
+    <div class="d-flex justify-content-end">
+      <button class="btn btn-info me-2" (click)="load()" [disabled]="isLoading">
+        <fa-icon icon="sync" [animation]="isLoading ? 'spin' : undefined"></fa-icon>
+        <span jhiTranslate="claimtechApp.workflowInstance.home.refreshListLabel">Refresh list</span>
+      </button>
+
+      <button
+        id="jh-create-entity"
+        data-cy="entityCreateButton"
+        class="btn btn-primary jh-create-entity create-workflow-instance"
+        [routerLink]="['/workflow-instance/new']"
+      >
+        <fa-icon icon="plus"></fa-icon>
+        <span jhiTranslate="claimtechApp.workflowInstance.home.createLabel">Create a new Workflow Instance</span>
+      </button>
+    </div>
+  </h2>
+
+  <jhi-alert-error />
+
+  <jhi-alert />
+
+  <jhi-filter [filters]="filters" />
+
+  @if (workflowInstances().length === 0) {
+    <div class="alert alert-warning" id="no-result">
+      <span jhiTranslate="claimtechApp.workflowInstance.home.notFound">No Workflow Instances found</span>
+    </div>
+  } @else {
+    <div class="table-responsive table-entities" id="entities">
+      <table class="table table-striped" aria-describedby="page-heading">
+        <thead>
+          <tr jhiSort [(sortState)]="sortState" (sortChange)="navigateToWithComponentValues($event)">
+            <th scope="col" jhiSortBy="id">
+              <div class="d-flex">
+                <span jhiTranslate="claimtechApp.workflowInstance.id">Id</span>
+
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="currentStep">
+              <div class="d-flex">
+                <span jhiTranslate="claimtechApp.workflowInstance.currentStep">Current Step</span>
+
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="startDate">
+              <div class="d-flex">
+                <span jhiTranslate="claimtechApp.workflowInstance.startDate">Start Date</span>
+
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="endDate">
+              <div class="d-flex">
+                <span jhiTranslate="claimtechApp.workflowInstance.endDate">End Date</span>
+
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="description">
+              <div class="d-flex">
+                <span jhiTranslate="claimtechApp.workflowInstance.description">Description</span>
+
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="claim.id">
+              <div class="d-flex">
+                <span jhiTranslate="claimtechApp.workflowInstance.claim">Claim</span>
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col"></th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (workflowInstance of workflowInstances(); track trackId(workflowInstance)) {
+            <tr data-cy="entityTable">
+              <td>
+                <a [routerLink]="['/workflow-instance', workflowInstance.id, 'view']">{{ workflowInstance.id }}</a>
+              </td>
+              <td>{{ workflowInstance.currentStep }}</td>
+              <td>{{ workflowInstance.startDate | formatMediumDatetime }}</td>
+              <td>{{ workflowInstance.endDate | formatMediumDatetime }}</td>
+              <td>{{ workflowInstance.description }}</td>
+              <td>
+                @if (workflowInstance.claim) {
+                  <div>
+                    <a [routerLink]="['/claim', workflowInstance.claim.id, 'view']">{{ workflowInstance.claim.id }}</a>
+                  </div>
+                }
+              </td>
+              <td class="text-end">
+                <div class="btn-group">
+                  <button
+                    type="submit"
+                    [routerLink]="['/task']"
+                    [queryParams]="{ 'filter[workflowInstanceId.in]': workflowInstance.id }"
+                    class="btn btn-info btn-sm"
+                    data-cy="filterOtherEntityButton"
+                  >
+                    <fa-icon icon="eye"></fa-icon>
+                    <span
+                      class="d-none d-md-inline"
+                      jhiTranslate="entity.action.show"
+                      [translateValues]="{ otherEntity: ('claimtechApp.workflowInstance.task' | translate) }"
+                      >Show Task</span
+                    >
+                  </button>
+                  <button
+                    type="submit"
+                    [routerLink]="['/gate']"
+                    [queryParams]="{ 'filter[workflowInstanceId.in]': workflowInstance.id }"
+                    class="btn btn-info btn-sm"
+                    data-cy="filterOtherEntityButton"
+                  >
+                    <fa-icon icon="eye"></fa-icon>
+                    <span
+                      class="d-none d-md-inline"
+                      jhiTranslate="entity.action.show"
+                      [translateValues]="{ otherEntity: ('claimtechApp.workflowInstance.gate' | translate) }"
+                      >Show Gate</span
+                    >
+                  </button>
+                  <a
+                    [routerLink]="['/workflow-instance', workflowInstance.id, 'view']"
+                    class="btn btn-info btn-sm"
+                    data-cy="entityDetailsButton"
+                  >
+                    <fa-icon icon="eye"></fa-icon>
+                    <span class="d-none d-md-inline" jhiTranslate="entity.action.view">View</span>
+                  </a>
+
+                  <a
+                    [routerLink]="['/workflow-instance', workflowInstance.id, 'edit']"
+                    class="btn btn-primary btn-sm"
+                    data-cy="entityEditButton"
+                  >
+                    <fa-icon icon="pencil-alt"></fa-icon>
+                    <span class="d-none d-md-inline" jhiTranslate="entity.action.edit">Edit</span>
+                  </a>
+
+                  <button type="submit" (click)="delete(workflowInstance)" class="btn btn-danger btn-sm" data-cy="entityDeleteButton">
+                    <fa-icon icon="times"></fa-icon>
+                    <span class="d-none d-md-inline" jhiTranslate="entity.action.delete">Delete</span>
+                  </button>
+                </div>
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  }
+  @if (workflowInstances().length > 0) {
+    <div>
+      <div class="d-flex justify-content-center">
+        <jhi-item-count [params]="{ page: page, totalItems: totalItems, itemsPerPage: itemsPerPage }" />
+      </div>
+
+      <div class="d-flex justify-content-center">
+        <ngb-pagination
+          [collectionSize]="totalItems"
+          [page]="page"
+          [pageSize]="itemsPerPage"
+          [maxSize]="5"
+          [rotate]="true"
+          [boundaryLinks]="true"
+          (pageChange)="navigateToPage($event)"
+        ></ngb-pagination>
+      </div>
+    </div>
+  }
+</div>

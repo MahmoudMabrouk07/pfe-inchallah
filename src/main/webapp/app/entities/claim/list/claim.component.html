@@ -1,0 +1,279 @@
+<div>
+  <h2 id="page-heading" data-cy="ClaimHeading">
+    <span jhiTranslate="claimtechApp.claim.home.title">Claims</span>
+
+    <div class="d-flex justify-content-end">
+      <button class="btn btn-info me-2" (click)="load()" [disabled]="isLoading">
+        <fa-icon icon="sync" [animation]="isLoading ? 'spin' : undefined"></fa-icon>
+        <span jhiTranslate="claimtechApp.claim.home.refreshListLabel">Refresh list</span>
+      </button>
+
+      <button
+        id="jh-create-entity"
+        data-cy="entityCreateButton"
+        class="btn btn-primary jh-create-entity create-claim"
+        [routerLink]="['/claim/new']"
+      >
+        <fa-icon icon="plus"></fa-icon>
+        <span jhiTranslate="claimtechApp.claim.home.createLabel">Create a new Claim</span>
+      </button>
+    </div>
+  </h2>
+
+  <jhi-alert-error />
+
+  <jhi-alert />
+
+  <jhi-filter [filters]="filters" />
+
+  @if (claims().length === 0) {
+    <div class="alert alert-warning" id="no-result">
+      <span jhiTranslate="claimtechApp.claim.home.notFound">No Claims found</span>
+    </div>
+  } @else {
+    <div class="table-responsive table-entities" id="entities">
+      <table class="table table-striped" aria-describedby="page-heading">
+        <thead>
+          <tr jhiSort [(sortState)]="sortState" (sortChange)="navigateToWithComponentValues($event)">
+            <th scope="col" jhiSortBy="id">
+              <div class="d-flex">
+                <span jhiTranslate="claimtechApp.claim.id">Id</span>
+
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="title">
+              <div class="d-flex">
+                <span jhiTranslate="claimtechApp.claim.title">Title</span>
+
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="description">
+              <div class="d-flex">
+                <span jhiTranslate="claimtechApp.claim.description">Description</span>
+
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="priority">
+              <div class="d-flex">
+                <span jhiTranslate="claimtechApp.claim.priority">Priority</span>
+
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="status">
+              <div class="d-flex">
+                <span jhiTranslate="claimtechApp.claim.status">Status</span>
+
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="type">
+              <div class="d-flex">
+                <span jhiTranslate="claimtechApp.claim.type">Type</span>
+
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="submissionDate">
+              <div class="d-flex">
+                <span jhiTranslate="claimtechApp.claim.submissionDate">Submission Date</span>
+
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="resolutionDate">
+              <div class="d-flex">
+                <span jhiTranslate="claimtechApp.claim.resolutionDate">Resolution Date</span>
+
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="fraudConfirmed">
+              <div class="d-flex">
+                <span jhiTranslate="claimtechApp.claim.fraudConfirmed">Fraud Confirmed</span>
+
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="claimTemplate.id">
+              <div class="d-flex">
+                <span jhiTranslate="claimtechApp.claim.claimTemplate">Claim Template</span>
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="customer.id">
+              <div class="d-flex">
+                <span jhiTranslate="claimtechApp.claim.customer">Customer</span>
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="agent.id">
+              <div class="d-flex">
+                <span jhiTranslate="claimtechApp.claim.agent">Agent</span>
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="administrator.id">
+              <div class="d-flex">
+                <span jhiTranslate="claimtechApp.claim.administrator">Administrator</span>
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="modelAI.id">
+              <div class="d-flex">
+                <span jhiTranslate="claimtechApp.claim.modelAI">Model AI</span>
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col"></th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (claim of claims(); track trackId(claim)) {
+            <tr data-cy="entityTable">
+              <td>
+                <a [routerLink]="['/claim', claim.id, 'view']">{{ claim.id }}</a>
+              </td>
+              <td>{{ claim.title }}</td>
+              <td>{{ claim.description }}</td>
+              <td [jhiTranslate]="'claimtechApp.ClaimPriority.' + (claim.priority ?? 'null')">
+                {{ { null: '', LOW: 'LOW', MEDIUM: 'MEDIUM', HIGH: 'HIGH', CRITICAL: 'CRITICAL' }[claim.priority ?? 'null'] }}
+              </td>
+              <td [jhiTranslate]="'claimtechApp.ClaimStatus.' + (claim.status ?? 'null')">
+                {{
+                  { null: '', NEW: 'NEW', IN_PROGRESS: 'IN_PROGRESS', RESOLVED: 'RESOLVED', REJECTED: 'REJECTED', COMPLETED: 'COMPLETED' }[
+                    claim.status ?? 'null'
+                  ]
+                }}
+              </td>
+              <td>{{ claim.type }}</td>
+              <td>{{ claim.submissionDate | formatMediumDatetime }}</td>
+              <td>{{ claim.resolutionDate | formatMediumDatetime }}</td>
+              <td>{{ claim.fraudConfirmed }}</td>
+              <td>
+                @if (claim.claimTemplate) {
+                  <div>
+                    <a [routerLink]="['/claim-template', claim.claimTemplate.id, 'view']">{{ claim.claimTemplate.id }}</a>
+                  </div>
+                }
+              </td>
+              <td>
+                @if (claim.customer) {
+                  <div>
+                    <a [routerLink]="['/customer', claim.customer.id, 'view']">{{ claim.customer.id }}</a>
+                  </div>
+                }
+              </td>
+              <td>
+                @if (claim.agent) {
+                  <div>
+                    <a [routerLink]="['/agent', claim.agent.id, 'view']">{{ claim.agent.id }}</a>
+                  </div>
+                }
+              </td>
+              <td>
+                @if (claim.administrator) {
+                  <div>
+                    <a [routerLink]="['/administrator', claim.administrator.id, 'view']">{{ claim.administrator.id }}</a>
+                  </div>
+                }
+              </td>
+              <td>
+                @if (claim.modelAI) {
+                  <div>
+                    <a [routerLink]="['/model-ai', claim.modelAI.id, 'view']">{{ claim.modelAI.id }}</a>
+                  </div>
+                }
+              </td>
+              <td class="text-end">
+                <div class="btn-group">
+                  <button
+                    type="submit"
+                    [routerLink]="['/document']"
+                    [queryParams]="{ 'filter[claimId.in]': claim.id }"
+                    class="btn btn-info btn-sm"
+                    data-cy="filterOtherEntityButton"
+                  >
+                    <fa-icon icon="eye"></fa-icon>
+                    <span
+                      class="d-none d-md-inline"
+                      jhiTranslate="entity.action.show"
+                      [translateValues]="{ otherEntity: ('claimtechApp.claim.document' | translate) }"
+                      >Show Document</span
+                    >
+                  </button>
+                  <button
+                    type="submit"
+                    [routerLink]="['/claim-notification']"
+                    [queryParams]="{ 'filter[claimId.in]': claim.id }"
+                    class="btn btn-info btn-sm"
+                    data-cy="filterOtherEntityButton"
+                  >
+                    <fa-icon icon="eye"></fa-icon>
+                    <span
+                      class="d-none d-md-inline"
+                      jhiTranslate="entity.action.show"
+                      [translateValues]="{ otherEntity: ('claimtechApp.claim.claimNotification' | translate) }"
+                      >Show Claim Notification</span
+                    >
+                  </button>
+                  <button
+                    type="submit"
+                    [routerLink]="['/workflow-instance']"
+                    [queryParams]="{ 'filter[claimId.in]': claim.id }"
+                    class="btn btn-info btn-sm"
+                    data-cy="filterOtherEntityButton"
+                  >
+                    <fa-icon icon="eye"></fa-icon>
+                    <span
+                      class="d-none d-md-inline"
+                      jhiTranslate="entity.action.show"
+                      [translateValues]="{ otherEntity: ('claimtechApp.claim.workflowInstance' | translate) }"
+                      >Show Workflow Instance</span
+                    >
+                  </button>
+                  <a [routerLink]="['/claim', claim.id, 'view']" class="btn btn-info btn-sm" data-cy="entityDetailsButton">
+                    <fa-icon icon="eye"></fa-icon>
+                    <span class="d-none d-md-inline" jhiTranslate="entity.action.view">View</span>
+                  </a>
+
+                  <a [routerLink]="['/claim', claim.id, 'edit']" class="btn btn-primary btn-sm" data-cy="entityEditButton">
+                    <fa-icon icon="pencil-alt"></fa-icon>
+                    <span class="d-none d-md-inline" jhiTranslate="entity.action.edit">Edit</span>
+                  </a>
+
+                  <button type="submit" (click)="delete(claim)" class="btn btn-danger btn-sm" data-cy="entityDeleteButton">
+                    <fa-icon icon="times"></fa-icon>
+                    <span class="d-none d-md-inline" jhiTranslate="entity.action.delete">Delete</span>
+                  </button>
+                </div>
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  }
+  @if (claims().length > 0) {
+    <div>
+      <div class="d-flex justify-content-center">
+        <jhi-item-count [params]="{ page: page, totalItems: totalItems, itemsPerPage: itemsPerPage }" />
+      </div>
+
+      <div class="d-flex justify-content-center">
+        <ngb-pagination
+          [collectionSize]="totalItems"
+          [page]="page"
+          [pageSize]="itemsPerPage"
+          [maxSize]="5"
+          [rotate]="true"
+          [boundaryLinks]="true"
+          (pageChange)="navigateToPage($event)"
+        ></ngb-pagination>
+      </div>
+    </div>
+  }
+</div>

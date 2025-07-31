@@ -1,0 +1,158 @@
+<div>
+  <h2 id="page-heading" data-cy="FraudDetectionHeading">
+    <span jhiTranslate="claimtechApp.fraudDetection.home.title">Fraud Detections</span>
+
+    <div class="d-flex justify-content-end">
+      <button class="btn btn-info me-2" (click)="load()" [disabled]="isLoading">
+        <fa-icon icon="sync" [animation]="isLoading ? 'spin' : undefined"></fa-icon>
+        <span jhiTranslate="claimtechApp.fraudDetection.home.refreshListLabel">Refresh list</span>
+      </button>
+
+      <button
+        id="jh-create-entity"
+        data-cy="entityCreateButton"
+        class="btn btn-primary jh-create-entity create-fraud-detection"
+        [routerLink]="['/fraud-detection/new']"
+      >
+        <fa-icon icon="plus"></fa-icon>
+        <span jhiTranslate="claimtechApp.fraudDetection.home.createLabel">Create a new Fraud Detection</span>
+      </button>
+    </div>
+  </h2>
+
+  <jhi-alert-error />
+
+  <jhi-alert />
+
+  <jhi-filter [filters]="filters" />
+
+  @if (fraudDetections().length === 0) {
+    <div class="alert alert-warning" id="no-result">
+      <span jhiTranslate="claimtechApp.fraudDetection.home.notFound">No Fraud Detections found</span>
+    </div>
+  } @else {
+    <div class="table-responsive table-entities" id="entities">
+      <table class="table table-striped" aria-describedby="page-heading">
+        <thead>
+          <tr jhiSort [(sortState)]="sortState" (sortChange)="navigateToWithComponentValues($event)">
+            <th scope="col" jhiSortBy="id">
+              <div class="d-flex">
+                <span jhiTranslate="claimtechApp.fraudDetection.id">Id</span>
+
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="model">
+              <div class="d-flex">
+                <span jhiTranslate="claimtechApp.fraudDetection.model">Model</span>
+
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="score">
+              <div class="d-flex">
+                <span jhiTranslate="claimtechApp.fraudDetection.score">Score</span>
+
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="detectionDate">
+              <div class="d-flex">
+                <span jhiTranslate="claimtechApp.fraudDetection.detectionDate">Detection Date</span>
+
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="riskLevel">
+              <div class="d-flex">
+                <span jhiTranslate="claimtechApp.fraudDetection.riskLevel">Risk Level</span>
+
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="details">
+              <div class="d-flex">
+                <span jhiTranslate="claimtechApp.fraudDetection.details">Details</span>
+
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="modelAI.id">
+              <div class="d-flex">
+                <span jhiTranslate="claimtechApp.fraudDetection.modelAI">Model AI</span>
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col"></th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (fraudDetection of fraudDetections(); track trackId(fraudDetection)) {
+            <tr data-cy="entityTable">
+              <td>
+                <a [routerLink]="['/fraud-detection', fraudDetection.id, 'view']">{{ fraudDetection.id }}</a>
+              </td>
+              <td>{{ fraudDetection.model }}</td>
+              <td>{{ fraudDetection.score }}</td>
+              <td>{{ fraudDetection.detectionDate | formatMediumDatetime }}</td>
+              <td>{{ fraudDetection.riskLevel }}</td>
+              <td>{{ fraudDetection.details }}</td>
+              <td>
+                @if (fraudDetection.modelAI) {
+                  <div>
+                    <a [routerLink]="['/model-ai', fraudDetection.modelAI.id, 'view']">{{ fraudDetection.modelAI.id }}</a>
+                  </div>
+                }
+              </td>
+              <td class="text-end">
+                <div class="btn-group">
+                  <a
+                    [routerLink]="['/fraud-detection', fraudDetection.id, 'view']"
+                    class="btn btn-info btn-sm"
+                    data-cy="entityDetailsButton"
+                  >
+                    <fa-icon icon="eye"></fa-icon>
+                    <span class="d-none d-md-inline" jhiTranslate="entity.action.view">View</span>
+                  </a>
+
+                  <a
+                    [routerLink]="['/fraud-detection', fraudDetection.id, 'edit']"
+                    class="btn btn-primary btn-sm"
+                    data-cy="entityEditButton"
+                  >
+                    <fa-icon icon="pencil-alt"></fa-icon>
+                    <span class="d-none d-md-inline" jhiTranslate="entity.action.edit">Edit</span>
+                  </a>
+
+                  <button type="submit" (click)="delete(fraudDetection)" class="btn btn-danger btn-sm" data-cy="entityDeleteButton">
+                    <fa-icon icon="times"></fa-icon>
+                    <span class="d-none d-md-inline" jhiTranslate="entity.action.delete">Delete</span>
+                  </button>
+                </div>
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  }
+  @if (fraudDetections().length > 0) {
+    <div>
+      <div class="d-flex justify-content-center">
+        <jhi-item-count [params]="{ page: page, totalItems: totalItems, itemsPerPage: itemsPerPage }" />
+      </div>
+
+      <div class="d-flex justify-content-center">
+        <ngb-pagination
+          [collectionSize]="totalItems"
+          [page]="page"
+          [pageSize]="itemsPerPage"
+          [maxSize]="5"
+          [rotate]="true"
+          [boundaryLinks]="true"
+          (pageChange)="navigateToPage($event)"
+        ></ngb-pagination>
+      </div>
+    </div>
+  }
+</div>

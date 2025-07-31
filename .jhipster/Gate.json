@@ -1,0 +1,42 @@
+{
+  "annotations": {
+    "changelogDate": "20250731223904"
+  },
+  "applications": ["claimtech"],
+  "dto": "mapstruct",
+  "fields": [
+    {
+      "fieldName": "id",
+      "fieldType": "Long"
+    },
+    {
+      "fieldName": "condition",
+      "fieldType": "String",
+      "fieldValidateRules": ["required"]
+    },
+    {
+      "fieldName": "actionSiVrai",
+      "fieldType": "String",
+      "fieldValidateRules": ["required"]
+    },
+    {
+      "fieldName": "actionSiFaux",
+      "fieldType": "String",
+      "fieldValidateRules": ["required"]
+    }
+  ],
+  "jpaMetamodelFiltering": true,
+  "name": "Gate",
+  "pagination": "pagination",
+  "relationships": [
+    {
+      "otherEntityName": "workflowInstance",
+      "otherEntityRelationshipName": "gate",
+      "relationshipName": "workflowInstance",
+      "relationshipSide": "right",
+      "relationshipType": "many-to-one"
+    }
+  ],
+  "searchEngine": "no",
+  "service": "serviceImpl"
+}

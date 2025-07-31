@@ -1,0 +1,39 @@
+{
+  "annotations": {
+    "changelogDate": "20250731223704"
+  },
+  "applications": ["claimtech"],
+  "dto": "mapstruct",
+  "fields": [
+    {
+      "fieldName": "id",
+      "fieldType": "Long"
+    },
+    {
+      "fieldName": "modificationDate",
+      "fieldType": "Instant",
+      "fieldValidateRules": ["required"]
+    },
+    {
+      "fieldName": "oldStatus",
+      "fieldType": "ClaimStatus",
+      "fieldValues": "NEW,IN_PROGRESS,RESOLVED,REJECTED,COMPLETED"
+    },
+    {
+      "fieldName": "newStatus",
+      "fieldType": "ClaimStatus",
+      "fieldValidateRules": ["required"],
+      "fieldValues": "NEW,IN_PROGRESS,RESOLVED,REJECTED,COMPLETED"
+    },
+    {
+      "fieldName": "comment",
+      "fieldType": "String"
+    }
+  ],
+  "jpaMetamodelFiltering": true,
+  "name": "ClaimHistory",
+  "pagination": "pagination",
+  "relationships": [],
+  "searchEngine": "no",
+  "service": "serviceImpl"
+}

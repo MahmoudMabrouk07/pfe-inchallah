@@ -1,0 +1,66 @@
+<div class="d-flex justify-content-center">
+  <div class="col-8">
+    @if (administrator(); as administratorRef) {
+      <div>
+        <h2 data-cy="administratorDetailsHeading"><span jhiTranslate="claimtechApp.administrator.detail.title">Administrator</span></h2>
+
+        <hr />
+
+        <jhi-alert-error />
+
+        <jhi-alert />
+
+        <dl class="row-md jh-entity-details">
+          <dt><span jhiTranslate="claimtechApp.administrator.id">Id</span></dt>
+          <dd>
+            <span>{{ administratorRef.id }}</span>
+          </dd>
+          <dt><span jhiTranslate="claimtechApp.administrator.firstName">First Name</span></dt>
+          <dd>
+            <span>{{ administratorRef.firstName }}</span>
+          </dd>
+          <dt><span jhiTranslate="claimtechApp.administrator.lastName">Last Name</span></dt>
+          <dd>
+            <span>{{ administratorRef.lastName }}</span>
+          </dd>
+          <dt><span jhiTranslate="claimtechApp.administrator.email">Email</span></dt>
+          <dd>
+            <span>{{ administratorRef.email }}</span>
+          </dd>
+          <dt><span jhiTranslate="claimtechApp.administrator.password">Password</span></dt>
+          <dd>
+            <span>{{ administratorRef.password }}</span>
+          </dd>
+          <dt><span jhiTranslate="claimtechApp.administrator.phoneNumber">Phone Number</span></dt>
+          <dd>
+            <span>{{ administratorRef.phoneNumber }}</span>
+          </dd>
+          <dt><span jhiTranslate="claimtechApp.administrator.department">Department</span></dt>
+          <dd>
+            <span>{{ administratorRef.department }}</span>
+          </dd>
+          <dt><span jhiTranslate="claimtechApp.administrator.user">User</span></dt>
+          <dd>
+            <span>{{ administratorRef.user?.login }}</span>
+          </dd>
+          <dt><span jhiTranslate="claimtechApp.administrator.organization">Organization</span></dt>
+          <dd>
+            @if (administrator()!.organization) {
+              <div>
+                <a [routerLink]="['/organization', administrator()!.organization?.id, 'view']">{{ administratorRef.organization?.id }}</a>
+              </div>
+            }
+          </dd>
+        </dl>
+
+        <button type="submit" (click)="previousState()" class="btn btn-info" data-cy="entityDetailsBackButton">
+          <fa-icon icon="arrow-left"></fa-icon>&nbsp;<span jhiTranslate="entity.action.back">Back</span>
+        </button>
+
+        <button type="button" [routerLink]="['/administrator', administratorRef.id, 'edit']" class="btn btn-primary">
+          <fa-icon icon="pencil-alt"></fa-icon>&nbsp;<span jhiTranslate="entity.action.edit">Edit</span>
+        </button>
+      </div>
+    }
+  </div>
+</div>

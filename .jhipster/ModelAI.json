@@ -1,0 +1,45 @@
+{
+  "annotations": {
+    "changelogDate": "20250731224104"
+  },
+  "applications": ["claimtech"],
+  "dto": "mapstruct",
+  "entityTableName": "model_ai",
+  "fields": [
+    {
+      "fieldName": "id",
+      "fieldType": "Long"
+    },
+    {
+      "fieldName": "fraudScore",
+      "fieldType": "Double",
+      "fieldValidateRules": ["required"]
+    },
+    {
+      "fieldName": "classification",
+      "fieldType": "String",
+      "fieldValidateRules": ["required"]
+    }
+  ],
+  "jpaMetamodelFiltering": true,
+  "name": "ModelAI",
+  "pagination": "pagination",
+  "relationships": [
+    {
+      "otherEntityName": "fraudDetection",
+      "otherEntityRelationshipName": "modelAI",
+      "relationshipName": "fraudDetection",
+      "relationshipSide": "left",
+      "relationshipType": "one-to-many"
+    },
+    {
+      "otherEntityName": "claim",
+      "otherEntityRelationshipName": "modelAI",
+      "relationshipName": "claim",
+      "relationshipSide": "right",
+      "relationshipType": "one-to-many"
+    }
+  ],
+  "searchEngine": "no",
+  "service": "serviceImpl"
+}

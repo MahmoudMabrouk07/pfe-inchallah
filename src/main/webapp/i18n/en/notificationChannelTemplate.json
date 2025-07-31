@@ -1,0 +1,28 @@
+{
+  "claimtechApp": {
+    "notificationChannelTemplate": {
+      "home": {
+        "title": "Notification Channel Templates",
+        "refreshListLabel": "Refresh list",
+        "createLabel": "Create a new Notification Channel Template",
+        "createOrEditLabel": "Create or edit a Notification Channel Template",
+        "notFound": "No Notification Channel Templates found"
+      },
+      "created": "A new Notification Channel Template is created with identifier {{ param }}",
+      "updated": "A Notification Channel Template is updated with identifier {{ param }}",
+      "deleted": "A Notification Channel Template is deleted with identifier {{ param }}",
+      "delete": {
+        "question": "Are you sure you want to delete Notification Channel Template {{ id }}?"
+      },
+      "detail": {
+        "title": "Notification Channel Template"
+      },
+      "id": "Id",
+      "notificationId": "Notification Id",
+      "channelNotificationId": "Channel Notification Id",
+      "notificationChannel": "Notification Channel",
+      "templateNotification": "Template Notification",
+      "claimNotification": "Claim Notification"
+    }
+  }
+}

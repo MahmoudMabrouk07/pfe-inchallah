@@ -1,0 +1,38 @@
+<div class="d-flex justify-content-center">
+  <div class="col-8">
+    @if (claimTemplate(); as claimTemplateRef) {
+      <div>
+        <h2 data-cy="claimTemplateDetailsHeading"><span jhiTranslate="claimtechApp.claimTemplate.detail.title">Claim Template</span></h2>
+
+        <hr />
+
+        <jhi-alert-error />
+
+        <jhi-alert />
+
+        <dl class="row-md jh-entity-details">
+          <dt><span jhiTranslate="claimtechApp.claimTemplate.id">Id</span></dt>
+          <dd>
+            <span>{{ claimTemplateRef.id }}</span>
+          </dd>
+          <dt><span jhiTranslate="claimtechApp.claimTemplate.name">Name</span></dt>
+          <dd>
+            <span>{{ claimTemplateRef.name }}</span>
+          </dd>
+          <dt><span jhiTranslate="claimtechApp.claimTemplate.type">Type</span></dt>
+          <dd>
+            <span>{{ claimTemplateRef.type }}</span>
+          </dd>
+        </dl>
+
+        <button type="submit" (click)="previousState()" class="btn btn-info" data-cy="entityDetailsBackButton">
+          <fa-icon icon="arrow-left"></fa-icon>&nbsp;<span jhiTranslate="entity.action.back">Back</span>
+        </button>
+
+        <button type="button" [routerLink]="['/claim-template', claimTemplateRef.id, 'edit']" class="btn btn-primary">
+          <fa-icon icon="pencil-alt"></fa-icon>&nbsp;<span jhiTranslate="entity.action.edit">Edit</span>
+        </button>
+      </div>
+    }
+  </div>
+</div>

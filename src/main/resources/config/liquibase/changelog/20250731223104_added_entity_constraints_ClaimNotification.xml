@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<databaseChangeLog
+    xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+    xmlns:ext="http://www.liquibase.org/xml/ns/dbchangelog-ext"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-latest.xsd
+                        http://www.liquibase.org/xml/ns/dbchangelog-ext http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-ext.xsd">
+    <!--
+        Added the constraints for entity ClaimNotification.
+    -->
+    <changeSet id="20250731223104-2" author="jhipster">
+
+        <addForeignKeyConstraint baseColumnNames="claim_id"
+                                 baseTableName="claim_notification"
+                                 constraintName="fk_claim_notification__claim_id"
+                                 referencedColumnNames="id"
+                                 referencedTableName="claim"
+                                 />
+
+        <addForeignKeyConstraint baseColumnNames="customer_id"
+                                 baseTableName="claim_notification"
+                                 constraintName="fk_claim_notification__customer_id"
+                                 referencedColumnNames="id"
+                                 referencedTableName="customer"
+                                 />
+
+        <addForeignKeyConstraint baseColumnNames="agent_id"
+                                 baseTableName="claim_notification"
+                                 constraintName="fk_claim_notification__agent_id"
+                                 referencedColumnNames="id"
+                                 referencedTableName="agent"
+                                 />
+
+        <addForeignKeyConstraint baseColumnNames="administrator_id"
+                                 baseTableName="claim_notification"
+                                 constraintName="fk_claim_notification__administrator_id"
+                                 referencedColumnNames="id"
+                                 referencedTableName="administrator"
+                                 />
+    </changeSet>
+</databaseChangeLog>

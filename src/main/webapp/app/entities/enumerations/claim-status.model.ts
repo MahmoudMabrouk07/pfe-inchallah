@@ -1,0 +1,11 @@
+export enum ClaimStatus {
+  NEW = 'NEW',
+
+  IN_PROGRESS = 'IN_PROGRESS',
+
+  RESOLVED = 'RESOLVED',
+
+  REJECTED = 'REJECTED',
+
+  COMPLETED = 'COMPLETED',
+}

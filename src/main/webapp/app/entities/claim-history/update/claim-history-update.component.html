@@ -1,0 +1,104 @@
+<div class="d-flex justify-content-center">
+  <div class="col-8">
+    <form name="editForm" novalidate (ngSubmit)="save()" [formGroup]="editForm">
+      <h2
+        id="jhi-claim-history-heading"
+        data-cy="ClaimHistoryCreateUpdateHeading"
+        jhiTranslate="claimtechApp.claimHistory.home.createOrEditLabel"
+      >
+        Create or edit a Claim History
+      </h2>
+
+      <div>
+        <jhi-alert-error />
+
+        @if (editForm.controls.id.value !== null) {
+          <div class="mb-3">
+            <label class="form-label" for="field_id" jhiTranslate="claimtechApp.claimHistory.id">Id</label>
+            <input type="number" class="form-control" name="id" id="field_id" data-cy="id" formControlName="id" [readonly]="true" />
+          </div>
+        }
+
+        @let modificationDateRef = editForm.get('modificationDate')!;
+        <div class="mb-3">
+          <label class="form-label" for="field_modificationDate" jhiTranslate="claimtechApp.claimHistory.modificationDate"
+            >Modification Date</label
+          >
+          <div class="d-flex">
+            <input
+              id="field_modificationDate"
+              data-cy="modificationDate"
+              type="datetime-local"
+              class="form-control"
+              name="modificationDate"
+              formControlName="modificationDate"
+              placeholder="YYYY-MM-DD HH:mm"
+            />
+          </div>
+          @if (modificationDateRef.invalid && (modificationDateRef.dirty || modificationDateRef.touched)) {
+            <div>
+              @if (editForm.get('modificationDate')?.errors?.required) {
+                <small class="form-text text-danger" jhiTranslate="entity.validation.required">This field is required.</small>
+              }
+              <small
+                class="form-text text-danger"
+                [hidden]="!editForm.get('modificationDate')?.errors?.datetimelocal"
+                jhiTranslate="entity.validation.datetimelocal"
+                >This field should be a date and time.</small
+              >
+            </div>
+          }
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label" for="field_oldStatus" jhiTranslate="claimtechApp.claimHistory.oldStatus">Old Status</label>
+          <select class="form-control" name="oldStatus" formControlName="oldStatus" id="field_oldStatus" data-cy="oldStatus">
+            <option [ngValue]="null">{{ 'claimtechApp.ClaimStatus.null' | translate }}</option>
+            @for (claimStatus of claimStatusValues; track $index) {
+              <option [value]="claimStatus">{{ 'claimtechApp.ClaimStatus.' + claimStatus | translate }}</option>
+            }
+          </select>
+        </div>
+
+        @let newStatusRef = editForm.get('newStatus')!;
+        <div class="mb-3">
+          <label class="form-label" for="field_newStatus" jhiTranslate="claimtechApp.claimHistory.newStatus">New Status</label>
+          <select class="form-control" name="newStatus" formControlName="newStatus" id="field_newStatus" data-cy="newStatus">
+            <option [ngValue]="null">{{ 'claimtechApp.ClaimStatus.null' | translate }}</option>
+            @for (claimStatus of claimStatusValues; track $index) {
+              <option [value]="claimStatus">{{ 'claimtechApp.ClaimStatus.' + claimStatus | translate }}</option>
+            }
+          </select>
+          @if (newStatusRef.invalid && (newStatusRef.dirty || newStatusRef.touched)) {
+            <div>
+              @if (editForm.get('newStatus')?.errors?.required) {
+                <small class="form-text text-danger" jhiTranslate="entity.validation.required">This field is required.</small>
+              }
+            </div>
+          }
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label" for="field_comment" jhiTranslate="claimtechApp.claimHistory.comment">Comment</label>
+          <input type="text" class="form-control" name="comment" id="field_comment" data-cy="comment" formControlName="comment" />
+        </div>
+      </div>
+
+      <div>
+        <button type="button" id="cancel-save" data-cy="entityCreateCancelButton" class="btn btn-secondary" (click)="previousState()">
+          <fa-icon icon="ban"></fa-icon>&nbsp;<span jhiTranslate="entity.action.cancel">Cancel</span>
+        </button>
+
+        <button
+          type="submit"
+          id="save-entity"
+          data-cy="entityCreateSaveButton"
+          [disabled]="editForm.invalid || isSaving"
+          class="btn btn-primary"
+        >
+          <fa-icon icon="save"></fa-icon>&nbsp;<span jhiTranslate="entity.action.save">Save</span>
+        </button>
+      </div>
+    </form>
+  </div>
+</div>

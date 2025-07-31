@@ -1,0 +1,219 @@
+application {
+  config {
+    baseName claimtech
+    applicationType monolith
+    authenticationType oauth2
+    buildTool maven
+    cacheProvider ehcache
+    clientFramework angularX
+    clientPackageManager npm
+    databaseType sql
+    devDatabaseType mysql
+    prodDatabaseType mysql
+    enableHibernateCache true
+    enableSwaggerCodegen true
+    enableTranslation true
+    packageName com.satoripop
+    serverPort 8080
+  }
+  entities *
+  dto * with mapstruct
+  service * with serviceImpl
+  paginate * with pagination
+  filter *
+}
+
+enum ClaimPriority {
+  LOW,      
+  MEDIUM,   
+  HIGH,     
+  CRITICAL  
+}
+
+enum ClaimStatus {
+  NEW,
+  IN_PROGRESS,
+  RESOLVED,
+  REJECTED,
+  COMPLETED
+}
+
+entity Organization {
+  id Long
+  name String required
+  type String required
+  address String
+  phoneNumber String
+}
+
+entity Customer {
+  id Long
+  firstName String required
+  lastName String required
+  email String required
+  password String required
+  phoneNumber String
+}
+
+entity Agent {
+  id Long
+  firstName String required
+  lastName String required
+  email String required
+  password String required
+  phoneNumber String
+  role String required
+}
+
+entity Administrator {
+  id Long
+  firstName String required
+  lastName String required
+  email String required
+  password String required
+  phoneNumber String
+  department String required
+}
+
+entity ClaimNotification {
+  id Long
+  message String required
+  sentDate Instant required
+  type String required
+}
+
+entity NotificationChannelTemplate {
+  id Long
+  notificationId Long
+  channelNotificationId Long
+}
+
+entity NotificationChannel {
+  id Long
+  notificationType String required
+  configuration String required
+}
+
+entity TemplateNotification {
+  id Long
+  name String required
+  type String required
+}
+
+entity Claim {
+  id Long
+  title String required
+  description String required
+  priority ClaimPriority required  
+  status ClaimStatus required      
+  type String
+  submissionDate Instant required  
+  resolutionDate Instant
+  fraudConfirmed Boolean
+}
+
+entity Document {
+  id Long
+  fileName String required
+  type String required
+  link String required
+  dateUpload Instant required
+  uploadedBy String required
+}
+
+entity ClaimHistory {
+  id Long
+  modificationDate Instant required
+  oldStatus ClaimStatus
+  newStatus ClaimStatus required
+  comment String
+}
+
+entity WorkflowInstance {
+  id Long
+  currentStep String required
+  startDate Instant required
+  endDate Instant
+  description String
+}
+
+entity Gate {
+  id Long
+  condition String required
+  actionSiVrai String required
+  actionSiFaux String required
+}
+
+entity Task {
+  id Long
+  name String required
+  dueDate Instant required
+  description String
+  status String required
+}
+
+entity ModelAI {
+  id Long
+  fraudScore Double required
+  classification String required
+}
+
+entity FraudDetection {
+  id Long
+  model Long
+  score Double required
+  detectionDate Instant required
+  riskLevel String required
+  details String required
+}
+
+entity ClaimTemplate {
+  id Long
+  name String required
+  type String required
+}
+
+entity FieldTemplate {
+  id Long
+  fieldName String required
+  fieldType String required
+  regexValidation String
+}
+
+relationship OneToOne {
+  Claim { claimTemplate } to ClaimTemplate,
+  Customer { user(login) } to User with builtInEntity,
+  Agent { user(login) } to User with builtInEntity,
+  Administrator { user(login) } to User with builtInEntity
+}
+
+relationship ManyToOne {
+  Claim to Customer
+  Claim to Agent
+  Claim to Administrator
+  NotificationChannelTemplate to NotificationChannel
+  NotificationChannelTemplate to TemplateNotification
+  WorkflowInstance to Claim
+  Claim to ModelAI
+}
+
+relationship OneToMany {
+  Claim to Document
+  Claim to ClaimNotification
+  ClaimNotification to NotificationChannelTemplate
+  ModelAI to FraudDetection
+  TemplateNotification to NotificationChannel
+  WorkflowInstance to Task
+  WorkflowInstance to Gate
+  Organization to Customer
+  Organization to Agent
+  Organization to Administrator
+  ClaimTemplate to FieldTemplate
+  Customer to ClaimNotification
+  Agent to ClaimNotification
+  Administrator to ClaimNotification
+}
+
+dto * with mapstruct
+service * with serviceImpl
+paginate * with pagination

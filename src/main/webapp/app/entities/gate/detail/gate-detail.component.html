@@ -1,0 +1,50 @@
+<div class="d-flex justify-content-center">
+  <div class="col-8">
+    @if (gate(); as gateRef) {
+      <div>
+        <h2 data-cy="gateDetailsHeading"><span jhiTranslate="claimtechApp.gate.detail.title">Gate</span></h2>
+
+        <hr />
+
+        <jhi-alert-error />
+
+        <jhi-alert />
+
+        <dl class="row-md jh-entity-details">
+          <dt><span jhiTranslate="claimtechApp.gate.id">Id</span></dt>
+          <dd>
+            <span>{{ gateRef.id }}</span>
+          </dd>
+          <dt><span jhiTranslate="claimtechApp.gate.condition">Condition</span></dt>
+          <dd>
+            <span>{{ gateRef.condition }}</span>
+          </dd>
+          <dt><span jhiTranslate="claimtechApp.gate.actionSiVrai">Action Si Vrai</span></dt>
+          <dd>
+            <span>{{ gateRef.actionSiVrai }}</span>
+          </dd>
+          <dt><span jhiTranslate="claimtechApp.gate.actionSiFaux">Action Si Faux</span></dt>
+          <dd>
+            <span>{{ gateRef.actionSiFaux }}</span>
+          </dd>
+          <dt><span jhiTranslate="claimtechApp.gate.workflowInstance">Workflow Instance</span></dt>
+          <dd>
+            @if (gate()!.workflowInstance) {
+              <div>
+                <a [routerLink]="['/workflow-instance', gate()!.workflowInstance?.id, 'view']">{{ gateRef.workflowInstance?.id }}</a>
+              </div>
+            }
+          </dd>
+        </dl>
+
+        <button type="submit" (click)="previousState()" class="btn btn-info" data-cy="entityDetailsBackButton">
+          <fa-icon icon="arrow-left"></fa-icon>&nbsp;<span jhiTranslate="entity.action.back">Back</span>
+        </button>
+
+        <button type="button" [routerLink]="['/gate', gateRef.id, 'edit']" class="btn btn-primary">
+          <fa-icon icon="pencil-alt"></fa-icon>&nbsp;<span jhiTranslate="entity.action.edit">Edit</span>
+        </button>
+      </div>
+    }
+  </div>
+</div>

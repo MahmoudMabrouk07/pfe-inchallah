@@ -1,0 +1,27 @@
+{
+  "claimtechApp": {
+    "claimTemplate": {
+      "home": {
+        "title": "Claim Templates",
+        "refreshListLabel": "Refresh list",
+        "createLabel": "Create a new Claim Template",
+        "createOrEditLabel": "Create or edit a Claim Template",
+        "notFound": "No Claim Templates found"
+      },
+      "created": "A new Claim Template is created with identifier {{ param }}",
+      "updated": "A Claim Template is updated with identifier {{ param }}",
+      "deleted": "A Claim Template is deleted with identifier {{ param }}",
+      "delete": {
+        "question": "Are you sure you want to delete Claim Template {{ id }}?"
+      },
+      "detail": {
+        "title": "Claim Template"
+      },
+      "id": "Id",
+      "name": "Name",
+      "type": "Type",
+      "fieldTemplate": "Field Template",
+      "claim": "Claim"
+    }
+  }
+}

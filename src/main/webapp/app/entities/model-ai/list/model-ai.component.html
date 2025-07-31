@@ -1,0 +1,143 @@
+<div>
+  <h2 id="page-heading" data-cy="ModelAIHeading">
+    <span jhiTranslate="claimtechApp.modelAI.home.title">Model AIS</span>
+
+    <div class="d-flex justify-content-end">
+      <button class="btn btn-info me-2" (click)="load()" [disabled]="isLoading">
+        <fa-icon icon="sync" [animation]="isLoading ? 'spin' : undefined"></fa-icon>
+        <span jhiTranslate="claimtechApp.modelAI.home.refreshListLabel">Refresh list</span>
+      </button>
+
+      <button
+        id="jh-create-entity"
+        data-cy="entityCreateButton"
+        class="btn btn-primary jh-create-entity create-model-ai"
+        [routerLink]="['/model-ai/new']"
+      >
+        <fa-icon icon="plus"></fa-icon>
+        <span jhiTranslate="claimtechApp.modelAI.home.createLabel">Create a new Model AI</span>
+      </button>
+    </div>
+  </h2>
+
+  <jhi-alert-error />
+
+  <jhi-alert />
+
+  <jhi-filter [filters]="filters" />
+
+  @if (modelAIS().length === 0) {
+    <div class="alert alert-warning" id="no-result">
+      <span jhiTranslate="claimtechApp.modelAI.home.notFound">No Model AIS found</span>
+    </div>
+  } @else {
+    <div class="table-responsive table-entities" id="entities">
+      <table class="table table-striped" aria-describedby="page-heading">
+        <thead>
+          <tr jhiSort [(sortState)]="sortState" (sortChange)="navigateToWithComponentValues($event)">
+            <th scope="col" jhiSortBy="id">
+              <div class="d-flex">
+                <span jhiTranslate="claimtechApp.modelAI.id">Id</span>
+
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="fraudScore">
+              <div class="d-flex">
+                <span jhiTranslate="claimtechApp.modelAI.fraudScore">Fraud Score</span>
+
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="classification">
+              <div class="d-flex">
+                <span jhiTranslate="claimtechApp.modelAI.classification">Classification</span>
+
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col"></th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (modelAI of modelAIS(); track trackId(modelAI)) {
+            <tr data-cy="entityTable">
+              <td>
+                <a [routerLink]="['/model-ai', modelAI.id, 'view']">{{ modelAI.id }}</a>
+              </td>
+              <td>{{ modelAI.fraudScore }}</td>
+              <td>{{ modelAI.classification }}</td>
+              <td class="text-end">
+                <div class="btn-group">
+                  <button
+                    type="submit"
+                    [routerLink]="['/fraud-detection']"
+                    [queryParams]="{ 'filter[modelAIId.in]': modelAI.id }"
+                    class="btn btn-info btn-sm"
+                    data-cy="filterOtherEntityButton"
+                  >
+                    <fa-icon icon="eye"></fa-icon>
+                    <span
+                      class="d-none d-md-inline"
+                      jhiTranslate="entity.action.show"
+                      [translateValues]="{ otherEntity: ('claimtechApp.modelAI.fraudDetection' | translate) }"
+                      >Show Fraud Detection</span
+                    >
+                  </button>
+                  <button
+                    type="submit"
+                    [routerLink]="['/claim']"
+                    [queryParams]="{ 'filter[modelAIId.in]': modelAI.id }"
+                    class="btn btn-info btn-sm"
+                    data-cy="filterOtherEntityButton"
+                  >
+                    <fa-icon icon="eye"></fa-icon>
+                    <span
+                      class="d-none d-md-inline"
+                      jhiTranslate="entity.action.show"
+                      [translateValues]="{ otherEntity: ('claimtechApp.modelAI.claim' | translate) }"
+                      >Show Claim</span
+                    >
+                  </button>
+                  <a [routerLink]="['/model-ai', modelAI.id, 'view']" class="btn btn-info btn-sm" data-cy="entityDetailsButton">
+                    <fa-icon icon="eye"></fa-icon>
+                    <span class="d-none d-md-inline" jhiTranslate="entity.action.view">View</span>
+                  </a>
+
+                  <a [routerLink]="['/model-ai', modelAI.id, 'edit']" class="btn btn-primary btn-sm" data-cy="entityEditButton">
+                    <fa-icon icon="pencil-alt"></fa-icon>
+                    <span class="d-none d-md-inline" jhiTranslate="entity.action.edit">Edit</span>
+                  </a>
+
+                  <button type="submit" (click)="delete(modelAI)" class="btn btn-danger btn-sm" data-cy="entityDeleteButton">
+                    <fa-icon icon="times"></fa-icon>
+                    <span class="d-none d-md-inline" jhiTranslate="entity.action.delete">Delete</span>
+                  </button>
+                </div>
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  }
+  @if (modelAIS().length > 0) {
+    <div>
+      <div class="d-flex justify-content-center">
+        <jhi-item-count [params]="{ page: page, totalItems: totalItems, itemsPerPage: itemsPerPage }" />
+      </div>
+
+      <div class="d-flex justify-content-center">
+        <ngb-pagination
+          [collectionSize]="totalItems"
+          [page]="page"
+          [pageSize]="itemsPerPage"
+          [maxSize]="5"
+          [rotate]="true"
+          [boundaryLinks]="true"
+          (pageChange)="navigateToPage($event)"
+        ></ngb-pagination>
+      </div>
+    </div>
+  }
+</div>

@@ -1,0 +1,78 @@
+<div class="d-flex justify-content-center">
+  <div class="col-8">
+    @if (claimNotification(); as claimNotificationRef) {
+      <div>
+        <h2 data-cy="claimNotificationDetailsHeading">
+          <span jhiTranslate="claimtechApp.claimNotification.detail.title">Claim Notification</span>
+        </h2>
+
+        <hr />
+
+        <jhi-alert-error />
+
+        <jhi-alert />
+
+        <dl class="row-md jh-entity-details">
+          <dt><span jhiTranslate="claimtechApp.claimNotification.id">Id</span></dt>
+          <dd>
+            <span>{{ claimNotificationRef.id }}</span>
+          </dd>
+          <dt><span jhiTranslate="claimtechApp.claimNotification.message">Message</span></dt>
+          <dd>
+            <span>{{ claimNotificationRef.message }}</span>
+          </dd>
+          <dt><span jhiTranslate="claimtechApp.claimNotification.sentDate">Sent Date</span></dt>
+          <dd>
+            <span>{{ claimNotificationRef.sentDate | formatMediumDatetime }}</span>
+          </dd>
+          <dt><span jhiTranslate="claimtechApp.claimNotification.type">Type</span></dt>
+          <dd>
+            <span>{{ claimNotificationRef.type }}</span>
+          </dd>
+          <dt><span jhiTranslate="claimtechApp.claimNotification.claim">Claim</span></dt>
+          <dd>
+            @if (claimNotification()!.claim) {
+              <div>
+                <a [routerLink]="['/claim', claimNotification()!.claim?.id, 'view']">{{ claimNotificationRef.claim?.id }}</a>
+              </div>
+            }
+          </dd>
+          <dt><span jhiTranslate="claimtechApp.claimNotification.customer">Customer</span></dt>
+          <dd>
+            @if (claimNotification()!.customer) {
+              <div>
+                <a [routerLink]="['/customer', claimNotification()!.customer?.id, 'view']">{{ claimNotificationRef.customer?.id }}</a>
+              </div>
+            }
+          </dd>
+          <dt><span jhiTranslate="claimtechApp.claimNotification.agent">Agent</span></dt>
+          <dd>
+            @if (claimNotification()!.agent) {
+              <div>
+                <a [routerLink]="['/agent', claimNotification()!.agent?.id, 'view']">{{ claimNotificationRef.agent?.id }}</a>
+              </div>
+            }
+          </dd>
+          <dt><span jhiTranslate="claimtechApp.claimNotification.administrator">Administrator</span></dt>
+          <dd>
+            @if (claimNotification()!.administrator) {
+              <div>
+                <a [routerLink]="['/administrator', claimNotification()!.administrator?.id, 'view']">{{
+                  claimNotificationRef.administrator?.id
+                }}</a>
+              </div>
+            }
+          </dd>
+        </dl>
+
+        <button type="submit" (click)="previousState()" class="btn btn-info" data-cy="entityDetailsBackButton">
+          <fa-icon icon="arrow-left"></fa-icon>&nbsp;<span jhiTranslate="entity.action.back">Back</span>
+        </button>
+
+        <button type="button" [routerLink]="['/claim-notification', claimNotificationRef.id, 'edit']" class="btn btn-primary">
+          <fa-icon icon="pencil-alt"></fa-icon>&nbsp;<span jhiTranslate="entity.action.edit">Edit</span>
+        </button>
+      </div>
+    }
+  </div>
+</div>

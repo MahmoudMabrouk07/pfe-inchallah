@@ -1,0 +1,135 @@
+<div class="d-flex justify-content-center">
+  <div class="col-8">
+    <form name="editForm" novalidate (ngSubmit)="save()" [formGroup]="editForm">
+      <h2
+        id="jhi-fraud-detection-heading"
+        data-cy="FraudDetectionCreateUpdateHeading"
+        jhiTranslate="claimtechApp.fraudDetection.home.createOrEditLabel"
+      >
+        Create or edit a Fraud Detection
+      </h2>
+
+      <div>
+        <jhi-alert-error />
+
+        @if (editForm.controls.id.value !== null) {
+          <div class="mb-3">
+            <label class="form-label" for="field_id" jhiTranslate="claimtechApp.fraudDetection.id">Id</label>
+            <input type="number" class="form-control" name="id" id="field_id" data-cy="id" formControlName="id" [readonly]="true" />
+          </div>
+        }
+
+        <div class="mb-3">
+          <label class="form-label" for="field_model" jhiTranslate="claimtechApp.fraudDetection.model">Model</label>
+          <input type="number" class="form-control" name="model" id="field_model" data-cy="model" formControlName="model" />
+        </div>
+
+        @let scoreRef = editForm.get('score')!;
+        <div class="mb-3">
+          <label class="form-label" for="field_score" jhiTranslate="claimtechApp.fraudDetection.score">Score</label>
+          <input type="number" class="form-control" name="score" id="field_score" data-cy="score" formControlName="score" />
+          @if (scoreRef.invalid && (scoreRef.dirty || scoreRef.touched)) {
+            <div>
+              @if (editForm.get('score')?.errors?.required) {
+                <small class="form-text text-danger" jhiTranslate="entity.validation.required">This field is required.</small>
+              }
+              <small class="form-text text-danger" [hidden]="!editForm.get('score')?.errors?.number" jhiTranslate="entity.validation.number"
+                >This field should be a number.</small
+              >
+            </div>
+          }
+        </div>
+
+        @let detectionDateRef = editForm.get('detectionDate')!;
+        <div class="mb-3">
+          <label class="form-label" for="field_detectionDate" jhiTranslate="claimtechApp.fraudDetection.detectionDate"
+            >Detection Date</label
+          >
+          <div class="d-flex">
+            <input
+              id="field_detectionDate"
+              data-cy="detectionDate"
+              type="datetime-local"
+              class="form-control"
+              name="detectionDate"
+              formControlName="detectionDate"
+              placeholder="YYYY-MM-DD HH:mm"
+            />
+          </div>
+          @if (detectionDateRef.invalid && (detectionDateRef.dirty || detectionDateRef.touched)) {
+            <div>
+              @if (editForm.get('detectionDate')?.errors?.required) {
+                <small class="form-text text-danger" jhiTranslate="entity.validation.required">This field is required.</small>
+              }
+              <small
+                class="form-text text-danger"
+                [hidden]="!editForm.get('detectionDate')?.errors?.datetimelocal"
+                jhiTranslate="entity.validation.datetimelocal"
+                >This field should be a date and time.</small
+              >
+            </div>
+          }
+        </div>
+
+        @let riskLevelRef = editForm.get('riskLevel')!;
+        <div class="mb-3">
+          <label class="form-label" for="field_riskLevel" jhiTranslate="claimtechApp.fraudDetection.riskLevel">Risk Level</label>
+          <input type="text" class="form-control" name="riskLevel" id="field_riskLevel" data-cy="riskLevel" formControlName="riskLevel" />
+          @if (riskLevelRef.invalid && (riskLevelRef.dirty || riskLevelRef.touched)) {
+            <div>
+              @if (editForm.get('riskLevel')?.errors?.required) {
+                <small class="form-text text-danger" jhiTranslate="entity.validation.required">This field is required.</small>
+              }
+            </div>
+          }
+        </div>
+
+        @let detailsRef = editForm.get('details')!;
+        <div class="mb-3">
+          <label class="form-label" for="field_details" jhiTranslate="claimtechApp.fraudDetection.details">Details</label>
+          <input type="text" class="form-control" name="details" id="field_details" data-cy="details" formControlName="details" />
+          @if (detailsRef.invalid && (detailsRef.dirty || detailsRef.touched)) {
+            <div>
+              @if (editForm.get('details')?.errors?.required) {
+                <small class="form-text text-danger" jhiTranslate="entity.validation.required">This field is required.</small>
+              }
+            </div>
+          }
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label" for="field_modelAI" jhiTranslate="claimtechApp.fraudDetection.modelAI">Model AI</label>
+          <select
+            class="form-control"
+            id="field_modelAI"
+            data-cy="modelAI"
+            name="modelAI"
+            formControlName="modelAI"
+            [compareWith]="compareModelAI"
+          >
+            <option [ngValue]="null"></option>
+            @for (modelAIOption of modelAISSharedCollection; track $index) {
+              <option [ngValue]="modelAIOption">{{ modelAIOption.id }}</option>
+            }
+          </select>
+        </div>
+      </div>
+
+      <div>
+        <button type="button" id="cancel-save" data-cy="entityCreateCancelButton" class="btn btn-secondary" (click)="previousState()">
+          <fa-icon icon="ban"></fa-icon>&nbsp;<span jhiTranslate="entity.action.cancel">Cancel</span>
+        </button>
+
+        <button
+          type="submit"
+          id="save-entity"
+          data-cy="entityCreateSaveButton"
+          [disabled]="editForm.invalid || isSaving"
+          class="btn btn-primary"
+        >
+          <fa-icon icon="save"></fa-icon>&nbsp;<span jhiTranslate="entity.action.save">Save</span>
+        </button>
+      </div>
+    </form>
+  </div>
+</div>

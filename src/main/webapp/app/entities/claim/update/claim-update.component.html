@@ -1,0 +1,244 @@
+<div class="d-flex justify-content-center">
+  <div class="col-8">
+    <form name="editForm" novalidate (ngSubmit)="save()" [formGroup]="editForm">
+      <h2 id="jhi-claim-heading" data-cy="ClaimCreateUpdateHeading" jhiTranslate="claimtechApp.claim.home.createOrEditLabel">
+        Create or edit a Claim
+      </h2>
+
+      <div>
+        <jhi-alert-error />
+
+        @if (editForm.controls.id.value !== null) {
+          <div class="mb-3">
+            <label class="form-label" for="field_id" jhiTranslate="claimtechApp.claim.id">Id</label>
+            <input type="number" class="form-control" name="id" id="field_id" data-cy="id" formControlName="id" [readonly]="true" />
+          </div>
+        }
+
+        @let titleRef = editForm.get('title')!;
+        <div class="mb-3">
+          <label class="form-label" for="field_title" jhiTranslate="claimtechApp.claim.title">Title</label>
+          <input type="text" class="form-control" name="title" id="field_title" data-cy="title" formControlName="title" />
+          @if (titleRef.invalid && (titleRef.dirty || titleRef.touched)) {
+            <div>
+              @if (editForm.get('title')?.errors?.required) {
+                <small class="form-text text-danger" jhiTranslate="entity.validation.required">This field is required.</small>
+              }
+            </div>
+          }
+        </div>
+
+        @let descriptionRef = editForm.get('description')!;
+        <div class="mb-3">
+          <label class="form-label" for="field_description" jhiTranslate="claimtechApp.claim.description">Description</label>
+          <input
+            type="text"
+            class="form-control"
+            name="description"
+            id="field_description"
+            data-cy="description"
+            formControlName="description"
+          />
+          @if (descriptionRef.invalid && (descriptionRef.dirty || descriptionRef.touched)) {
+            <div>
+              @if (editForm.get('description')?.errors?.required) {
+                <small class="form-text text-danger" jhiTranslate="entity.validation.required">This field is required.</small>
+              }
+            </div>
+          }
+        </div>
+
+        @let priorityRef = editForm.get('priority')!;
+        <div class="mb-3">
+          <label class="form-label" for="field_priority" jhiTranslate="claimtechApp.claim.priority">Priority</label>
+          <select class="form-control" name="priority" formControlName="priority" id="field_priority" data-cy="priority">
+            <option [ngValue]="null">{{ 'claimtechApp.ClaimPriority.null' | translate }}</option>
+            @for (claimPriority of claimPriorityValues; track $index) {
+              <option [value]="claimPriority">{{ 'claimtechApp.ClaimPriority.' + claimPriority | translate }}</option>
+            }
+          </select>
+          @if (priorityRef.invalid && (priorityRef.dirty || priorityRef.touched)) {
+            <div>
+              @if (editForm.get('priority')?.errors?.required) {
+                <small class="form-text text-danger" jhiTranslate="entity.validation.required">This field is required.</small>
+              }
+            </div>
+          }
+        </div>
+
+        @let statusRef = editForm.get('status')!;
+        <div class="mb-3">
+          <label class="form-label" for="field_status" jhiTranslate="claimtechApp.claim.status">Status</label>
+          <select class="form-control" name="status" formControlName="status" id="field_status" data-cy="status">
+            <option [ngValue]="null">{{ 'claimtechApp.ClaimStatus.null' | translate }}</option>
+            @for (claimStatus of claimStatusValues; track $index) {
+              <option [value]="claimStatus">{{ 'claimtechApp.ClaimStatus.' + claimStatus | translate }}</option>
+            }
+          </select>
+          @if (statusRef.invalid && (statusRef.dirty || statusRef.touched)) {
+            <div>
+              @if (editForm.get('status')?.errors?.required) {
+                <small class="form-text text-danger" jhiTranslate="entity.validation.required">This field is required.</small>
+              }
+            </div>
+          }
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label" for="field_type" jhiTranslate="claimtechApp.claim.type">Type</label>
+          <input type="text" class="form-control" name="type" id="field_type" data-cy="type" formControlName="type" />
+        </div>
+
+        @let submissionDateRef = editForm.get('submissionDate')!;
+        <div class="mb-3">
+          <label class="form-label" for="field_submissionDate" jhiTranslate="claimtechApp.claim.submissionDate">Submission Date</label>
+          <div class="d-flex">
+            <input
+              id="field_submissionDate"
+              data-cy="submissionDate"
+              type="datetime-local"
+              class="form-control"
+              name="submissionDate"
+              formControlName="submissionDate"
+              placeholder="YYYY-MM-DD HH:mm"
+            />
+          </div>
+          @if (submissionDateRef.invalid && (submissionDateRef.dirty || submissionDateRef.touched)) {
+            <div>
+              @if (editForm.get('submissionDate')?.errors?.required) {
+                <small class="form-text text-danger" jhiTranslate="entity.validation.required">This field is required.</small>
+              }
+              <small
+                class="form-text text-danger"
+                [hidden]="!editForm.get('submissionDate')?.errors?.datetimelocal"
+                jhiTranslate="entity.validation.datetimelocal"
+                >This field should be a date and time.</small
+              >
+            </div>
+          }
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label" for="field_resolutionDate" jhiTranslate="claimtechApp.claim.resolutionDate">Resolution Date</label>
+          <div class="d-flex">
+            <input
+              id="field_resolutionDate"
+              data-cy="resolutionDate"
+              type="datetime-local"
+              class="form-control"
+              name="resolutionDate"
+              formControlName="resolutionDate"
+              placeholder="YYYY-MM-DD HH:mm"
+            />
+          </div>
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label" for="field_fraudConfirmed" jhiTranslate="claimtechApp.claim.fraudConfirmed">Fraud Confirmed</label>
+          <input
+            type="checkbox"
+            class="form-check"
+            name="fraudConfirmed"
+            id="field_fraudConfirmed"
+            data-cy="fraudConfirmed"
+            formControlName="fraudConfirmed"
+          />
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label" for="field_claimTemplate" jhiTranslate="claimtechApp.claim.claimTemplate">Claim Template</label>
+          <select
+            class="form-control"
+            id="field_claimTemplate"
+            data-cy="claimTemplate"
+            name="claimTemplate"
+            formControlName="claimTemplate"
+            [compareWith]="compareClaimTemplate"
+          >
+            <option [ngValue]="null"></option>
+            @for (claimTemplateOption of claimTemplatesCollection; track $index) {
+              <option [ngValue]="claimTemplateOption">{{ claimTemplateOption.id }}</option>
+            }
+          </select>
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label" for="field_customer" jhiTranslate="claimtechApp.claim.customer">Customer</label>
+          <select
+            class="form-control"
+            id="field_customer"
+            data-cy="customer"
+            name="customer"
+            formControlName="customer"
+            [compareWith]="compareCustomer"
+          >
+            <option [ngValue]="null"></option>
+            @for (customerOption of customersSharedCollection; track $index) {
+              <option [ngValue]="customerOption">{{ customerOption.id }}</option>
+            }
+          </select>
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label" for="field_agent" jhiTranslate="claimtechApp.claim.agent">Agent</label>
+          <select class="form-control" id="field_agent" data-cy="agent" name="agent" formControlName="agent" [compareWith]="compareAgent">
+            <option [ngValue]="null"></option>
+            @for (agentOption of agentsSharedCollection; track $index) {
+              <option [ngValue]="agentOption">{{ agentOption.id }}</option>
+            }
+          </select>
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label" for="field_administrator" jhiTranslate="claimtechApp.claim.administrator">Administrator</label>
+          <select
+            class="form-control"
+            id="field_administrator"
+            data-cy="administrator"
+            name="administrator"
+            formControlName="administrator"
+            [compareWith]="compareAdministrator"
+          >
+            <option [ngValue]="null"></option>
+            @for (administratorOption of administratorsSharedCollection; track $index) {
+              <option [ngValue]="administratorOption">{{ administratorOption.id }}</option>
+            }
+          </select>
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label" for="field_modelAI" jhiTranslate="claimtechApp.claim.modelAI">Model AI</label>
+          <select
+            class="form-control"
+            id="field_modelAI"
+            data-cy="modelAI"
+            name="modelAI"
+            formControlName="modelAI"
+            [compareWith]="compareModelAI"
+          >
+            <option [ngValue]="null"></option>
+            @for (modelAIOption of modelAISSharedCollection; track $index) {
+              <option [ngValue]="modelAIOption">{{ modelAIOption.id }}</option>
+            }
+          </select>
+        </div>
+      </div>
+
+      <div>
+        <button type="button" id="cancel-save" data-cy="entityCreateCancelButton" class="btn btn-secondary" (click)="previousState()">
+          <fa-icon icon="ban"></fa-icon>&nbsp;<span jhiTranslate="entity.action.cancel">Cancel</span>
+        </button>
+
+        <button
+          type="submit"
+          id="save-entity"
+          data-cy="entityCreateSaveButton"
+          [disabled]="editForm.invalid || isSaving"
+          class="btn btn-primary"
+        >
+          <fa-icon icon="save"></fa-icon>&nbsp;<span jhiTranslate="entity.action.save">Save</span>
+        </button>
+      </div>
+    </form>
+  </div>
+</div>

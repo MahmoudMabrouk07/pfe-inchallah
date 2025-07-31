@@ -1,0 +1,27 @@
+{
+  "claimtechApp": {
+    "claimHistory": {
+      "home": {
+        "title": "Claim Histories",
+        "refreshListLabel": "Refresh list",
+        "createLabel": "Create a new Claim History",
+        "createOrEditLabel": "Create or edit a Claim History",
+        "notFound": "No Claim Histories found"
+      },
+      "created": "A new Claim History is created with identifier {{ param }}",
+      "updated": "A Claim History is updated with identifier {{ param }}",
+      "deleted": "A Claim History is deleted with identifier {{ param }}",
+      "delete": {
+        "question": "Are you sure you want to delete Claim History {{ id }}?"
+      },
+      "detail": {
+        "title": "Claim History"
+      },
+      "id": "Id",
+      "modificationDate": "Modification Date",
+      "oldStatus": "Old Status",
+      "newStatus": "New Status",
+      "comment": "Comment"
+    }
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "claimtechApp": {
+    "ClaimStatus": {
+      "null": "",
+      "NEW": "NEW",
+      "IN_PROGRESS": "IN_PROGRESS",
+      "RESOLVED": "RESOLVED",
+      "REJECTED": "REJECTED",
+      "COMPLETED": "COMPLETED"
+    }
+  }
+}

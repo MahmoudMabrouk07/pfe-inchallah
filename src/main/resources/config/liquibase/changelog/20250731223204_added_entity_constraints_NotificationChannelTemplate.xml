@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<databaseChangeLog
+    xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+    xmlns:ext="http://www.liquibase.org/xml/ns/dbchangelog-ext"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-latest.xsd
+                        http://www.liquibase.org/xml/ns/dbchangelog-ext http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-ext.xsd">
+    <!--
+        Added the constraints for entity NotificationChannelTemplate.
+    -->
+    <changeSet id="20250731223204-2" author="jhipster">
+
+        <addForeignKeyConstraint baseColumnNames="notification_channel_id"
+                                 baseTableName="notification_channel_template"
+                                 constraintName="fk_notification_channel_template__notification_channel_id"
+                                 referencedColumnNames="id"
+                                 referencedTableName="notification_channel"
+                                 />
+
+        <addForeignKeyConstraint baseColumnNames="template_notification_id"
+                                 baseTableName="notification_channel_template"
+                                 constraintName="fk_notification_channel_template__template_notification_id"
+                                 referencedColumnNames="id"
+                                 referencedTableName="template_notification"
+                                 />
+
+        <addForeignKeyConstraint baseColumnNames="claim_notification_id"
+                                 baseTableName="notification_channel_template"
+                                 constraintName="fk_notification_channel_template__claim_notification_id"
+                                 referencedColumnNames="id"
+                                 referencedTableName="claim_notification"
+                                 />
+    </changeSet>
+</databaseChangeLog>

@@ -1,0 +1,31 @@
+{
+  "claimtechApp": {
+    "claimNotification": {
+      "home": {
+        "title": "Claim Notifications",
+        "refreshListLabel": "Refresh list",
+        "createLabel": "Create a new Claim Notification",
+        "createOrEditLabel": "Create or edit a Claim Notification",
+        "notFound": "No Claim Notifications found"
+      },
+      "created": "A new Claim Notification is created with identifier {{ param }}",
+      "updated": "A Claim Notification is updated with identifier {{ param }}",
+      "deleted": "A Claim Notification is deleted with identifier {{ param }}",
+      "delete": {
+        "question": "Are you sure you want to delete Claim Notification {{ id }}?"
+      },
+      "detail": {
+        "title": "Claim Notification"
+      },
+      "id": "Id",
+      "message": "Message",
+      "sentDate": "Sent Date",
+      "type": "Type",
+      "notificationChannelTemplate": "Notification Channel Template",
+      "claim": "Claim",
+      "customer": "Customer",
+      "agent": "Agent",
+      "administrator": "Administrator"
+    }
+  }
+}

@@ -1,0 +1,108 @@
+<div class="d-flex justify-content-center">
+  <div class="col-8">
+    @if (claim(); as claimRef) {
+      <div>
+        <h2 data-cy="claimDetailsHeading"><span jhiTranslate="claimtechApp.claim.detail.title">Claim</span></h2>
+
+        <hr />
+
+        <jhi-alert-error />
+
+        <jhi-alert />
+
+        <dl class="row-md jh-entity-details">
+          <dt><span jhiTranslate="claimtechApp.claim.id">Id</span></dt>
+          <dd>
+            <span>{{ claimRef.id }}</span>
+          </dd>
+          <dt><span jhiTranslate="claimtechApp.claim.title">Title</span></dt>
+          <dd>
+            <span>{{ claimRef.title }}</span>
+          </dd>
+          <dt><span jhiTranslate="claimtechApp.claim.description">Description</span></dt>
+          <dd>
+            <span>{{ claimRef.description }}</span>
+          </dd>
+          <dt><span jhiTranslate="claimtechApp.claim.priority">Priority</span></dt>
+          <dd>
+            <span [jhiTranslate]="'claimtechApp.ClaimPriority.' + (claimRef.priority ?? 'null')">{{
+              { null: '', LOW: 'LOW', MEDIUM: 'MEDIUM', HIGH: 'HIGH', CRITICAL: 'CRITICAL' }[claimRef.priority ?? 'null']
+            }}</span>
+          </dd>
+          <dt><span jhiTranslate="claimtechApp.claim.status">Status</span></dt>
+          <dd>
+            <span [jhiTranslate]="'claimtechApp.ClaimStatus.' + (claimRef.status ?? 'null')">{{
+              { null: '', NEW: 'NEW', IN_PROGRESS: 'IN_PROGRESS', RESOLVED: 'RESOLVED', REJECTED: 'REJECTED', COMPLETED: 'COMPLETED' }[
+                claimRef.status ?? 'null'
+              ]
+            }}</span>
+          </dd>
+          <dt><span jhiTranslate="claimtechApp.claim.type">Type</span></dt>
+          <dd>
+            <span>{{ claimRef.type }}</span>
+          </dd>
+          <dt><span jhiTranslate="claimtechApp.claim.submissionDate">Submission Date</span></dt>
+          <dd>
+            <span>{{ claimRef.submissionDate | formatMediumDatetime }}</span>
+          </dd>
+          <dt><span jhiTranslate="claimtechApp.claim.resolutionDate">Resolution Date</span></dt>
+          <dd>
+            <span>{{ claimRef.resolutionDate | formatMediumDatetime }}</span>
+          </dd>
+          <dt><span jhiTranslate="claimtechApp.claim.fraudConfirmed">Fraud Confirmed</span></dt>
+          <dd>
+            <span>{{ claimRef.fraudConfirmed }}</span>
+          </dd>
+          <dt><span jhiTranslate="claimtechApp.claim.claimTemplate">Claim Template</span></dt>
+          <dd>
+            @if (claim()!.claimTemplate) {
+              <div>
+                <a [routerLink]="['/claim-template', claim()!.claimTemplate?.id, 'view']">{{ claimRef.claimTemplate?.id }}</a>
+              </div>
+            }
+          </dd>
+          <dt><span jhiTranslate="claimtechApp.claim.customer">Customer</span></dt>
+          <dd>
+            @if (claim()!.customer) {
+              <div>
+                <a [routerLink]="['/customer', claim()!.customer?.id, 'view']">{{ claimRef.customer?.id }}</a>
+              </div>
+            }
+          </dd>
+          <dt><span jhiTranslate="claimtechApp.claim.agent">Agent</span></dt>
+          <dd>
+            @if (claim()!.agent) {
+              <div>
+                <a [routerLink]="['/agent', claim()!.agent?.id, 'view']">{{ claimRef.agent?.id }}</a>
+              </div>
+            }
+          </dd>
+          <dt><span jhiTranslate="claimtechApp.claim.administrator">Administrator</span></dt>
+          <dd>
+            @if (claim()!.administrator) {
+              <div>
+                <a [routerLink]="['/administrator', claim()!.administrator?.id, 'view']">{{ claimRef.administrator?.id }}</a>
+              </div>
+            }
+          </dd>
+          <dt><span jhiTranslate="claimtechApp.claim.modelAI">Model AI</span></dt>
+          <dd>
+            @if (claim()!.modelAI) {
+              <div>
+                <a [routerLink]="['/model-ai', claim()!.modelAI?.id, 'view']">{{ claimRef.modelAI?.id }}</a>
+              </div>
+            }
+          </dd>
+        </dl>
+
+        <button type="submit" (click)="previousState()" class="btn btn-info" data-cy="entityDetailsBackButton">
+          <fa-icon icon="arrow-left"></fa-icon>&nbsp;<span jhiTranslate="entity.action.back">Back</span>
+        </button>
+
+        <button type="button" [routerLink]="['/claim', claimRef.id, 'edit']" class="btn btn-primary">
+          <fa-icon icon="pencil-alt"></fa-icon>&nbsp;<span jhiTranslate="entity.action.edit">Edit</span>
+        </button>
+      </div>
+    }
+  </div>
+</div>

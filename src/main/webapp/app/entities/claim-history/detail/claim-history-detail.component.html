@@ -1,0 +1,54 @@
+<div class="d-flex justify-content-center">
+  <div class="col-8">
+    @if (claimHistory(); as claimHistoryRef) {
+      <div>
+        <h2 data-cy="claimHistoryDetailsHeading"><span jhiTranslate="claimtechApp.claimHistory.detail.title">Claim History</span></h2>
+
+        <hr />
+
+        <jhi-alert-error />
+
+        <jhi-alert />
+
+        <dl class="row-md jh-entity-details">
+          <dt><span jhiTranslate="claimtechApp.claimHistory.id">Id</span></dt>
+          <dd>
+            <span>{{ claimHistoryRef.id }}</span>
+          </dd>
+          <dt><span jhiTranslate="claimtechApp.claimHistory.modificationDate">Modification Date</span></dt>
+          <dd>
+            <span>{{ claimHistoryRef.modificationDate | formatMediumDatetime }}</span>
+          </dd>
+          <dt><span jhiTranslate="claimtechApp.claimHistory.oldStatus">Old Status</span></dt>
+          <dd>
+            <span [jhiTranslate]="'claimtechApp.ClaimStatus.' + (claimHistoryRef.oldStatus ?? 'null')">{{
+              { null: '', NEW: 'NEW', IN_PROGRESS: 'IN_PROGRESS', RESOLVED: 'RESOLVED', REJECTED: 'REJECTED', COMPLETED: 'COMPLETED' }[
+                claimHistoryRef.oldStatus ?? 'null'
+              ]
+            }}</span>
+          </dd>
+          <dt><span jhiTranslate="claimtechApp.claimHistory.newStatus">New Status</span></dt>
+          <dd>
+            <span [jhiTranslate]="'claimtechApp.ClaimStatus.' + (claimHistoryRef.newStatus ?? 'null')">{{
+              { null: '', NEW: 'NEW', IN_PROGRESS: 'IN_PROGRESS', RESOLVED: 'RESOLVED', REJECTED: 'REJECTED', COMPLETED: 'COMPLETED' }[
+                claimHistoryRef.newStatus ?? 'null'
+              ]
+            }}</span>
+          </dd>
+          <dt><span jhiTranslate="claimtechApp.claimHistory.comment">Comment</span></dt>
+          <dd>
+            <span>{{ claimHistoryRef.comment }}</span>
+          </dd>
+        </dl>
+
+        <button type="submit" (click)="previousState()" class="btn btn-info" data-cy="entityDetailsBackButton">
+          <fa-icon icon="arrow-left"></fa-icon>&nbsp;<span jhiTranslate="entity.action.back">Back</span>
+        </button>
+
+        <button type="button" [routerLink]="['/claim-history', claimHistoryRef.id, 'edit']" class="btn btn-primary">
+          <fa-icon icon="pencil-alt"></fa-icon>&nbsp;<span jhiTranslate="entity.action.edit">Edit</span>
+        </button>
+      </div>
+    }
+  </div>
+</div>

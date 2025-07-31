@@ -1,0 +1,198 @@
+<div>
+  <h2 id="page-heading" data-cy="ClaimNotificationHeading">
+    <span jhiTranslate="claimtechApp.claimNotification.home.title">Claim Notifications</span>
+
+    <div class="d-flex justify-content-end">
+      <button class="btn btn-info me-2" (click)="load()" [disabled]="isLoading">
+        <fa-icon icon="sync" [animation]="isLoading ? 'spin' : undefined"></fa-icon>
+        <span jhiTranslate="claimtechApp.claimNotification.home.refreshListLabel">Refresh list</span>
+      </button>
+
+      <button
+        id="jh-create-entity"
+        data-cy="entityCreateButton"
+        class="btn btn-primary jh-create-entity create-claim-notification"
+        [routerLink]="['/claim-notification/new']"
+      >
+        <fa-icon icon="plus"></fa-icon>
+        <span jhiTranslate="claimtechApp.claimNotification.home.createLabel">Create a new Claim Notification</span>
+      </button>
+    </div>
+  </h2>
+
+  <jhi-alert-error />
+
+  <jhi-alert />
+
+  <jhi-filter [filters]="filters" />
+
+  @if (claimNotifications().length === 0) {
+    <div class="alert alert-warning" id="no-result">
+      <span jhiTranslate="claimtechApp.claimNotification.home.notFound">No Claim Notifications found</span>
+    </div>
+  } @else {
+    <div class="table-responsive table-entities" id="entities">
+      <table class="table table-striped" aria-describedby="page-heading">
+        <thead>
+          <tr jhiSort [(sortState)]="sortState" (sortChange)="navigateToWithComponentValues($event)">
+            <th scope="col" jhiSortBy="id">
+              <div class="d-flex">
+                <span jhiTranslate="claimtechApp.claimNotification.id">Id</span>
+
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="message">
+              <div class="d-flex">
+                <span jhiTranslate="claimtechApp.claimNotification.message">Message</span>
+
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="sentDate">
+              <div class="d-flex">
+                <span jhiTranslate="claimtechApp.claimNotification.sentDate">Sent Date</span>
+
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="type">
+              <div class="d-flex">
+                <span jhiTranslate="claimtechApp.claimNotification.type">Type</span>
+
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="claim.id">
+              <div class="d-flex">
+                <span jhiTranslate="claimtechApp.claimNotification.claim">Claim</span>
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="customer.id">
+              <div class="d-flex">
+                <span jhiTranslate="claimtechApp.claimNotification.customer">Customer</span>
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="agent.id">
+              <div class="d-flex">
+                <span jhiTranslate="claimtechApp.claimNotification.agent">Agent</span>
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="administrator.id">
+              <div class="d-flex">
+                <span jhiTranslate="claimtechApp.claimNotification.administrator">Administrator</span>
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col"></th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (claimNotification of claimNotifications(); track trackId(claimNotification)) {
+            <tr data-cy="entityTable">
+              <td>
+                <a [routerLink]="['/claim-notification', claimNotification.id, 'view']">{{ claimNotification.id }}</a>
+              </td>
+              <td>{{ claimNotification.message }}</td>
+              <td>{{ claimNotification.sentDate | formatMediumDatetime }}</td>
+              <td>{{ claimNotification.type }}</td>
+              <td>
+                @if (claimNotification.claim) {
+                  <div>
+                    <a [routerLink]="['/claim', claimNotification.claim.id, 'view']">{{ claimNotification.claim.id }}</a>
+                  </div>
+                }
+              </td>
+              <td>
+                @if (claimNotification.customer) {
+                  <div>
+                    <a [routerLink]="['/customer', claimNotification.customer.id, 'view']">{{ claimNotification.customer.id }}</a>
+                  </div>
+                }
+              </td>
+              <td>
+                @if (claimNotification.agent) {
+                  <div>
+                    <a [routerLink]="['/agent', claimNotification.agent.id, 'view']">{{ claimNotification.agent.id }}</a>
+                  </div>
+                }
+              </td>
+              <td>
+                @if (claimNotification.administrator) {
+                  <div>
+                    <a [routerLink]="['/administrator', claimNotification.administrator.id, 'view']">{{
+                      claimNotification.administrator.id
+                    }}</a>
+                  </div>
+                }
+              </td>
+              <td class="text-end">
+                <div class="btn-group">
+                  <button
+                    type="submit"
+                    [routerLink]="['/notification-channel-template']"
+                    [queryParams]="{ 'filter[claimNotificationId.in]': claimNotification.id }"
+                    class="btn btn-info btn-sm"
+                    data-cy="filterOtherEntityButton"
+                  >
+                    <fa-icon icon="eye"></fa-icon>
+                    <span
+                      class="d-none d-md-inline"
+                      jhiTranslate="entity.action.show"
+                      [translateValues]="{ otherEntity: ('claimtechApp.claimNotification.notificationChannelTemplate' | translate) }"
+                      >Show Notification Channel Template</span
+                    >
+                  </button>
+                  <a
+                    [routerLink]="['/claim-notification', claimNotification.id, 'view']"
+                    class="btn btn-info btn-sm"
+                    data-cy="entityDetailsButton"
+                  >
+                    <fa-icon icon="eye"></fa-icon>
+                    <span class="d-none d-md-inline" jhiTranslate="entity.action.view">View</span>
+                  </a>
+
+                  <a
+                    [routerLink]="['/claim-notification', claimNotification.id, 'edit']"
+                    class="btn btn-primary btn-sm"
+                    data-cy="entityEditButton"
+                  >
+                    <fa-icon icon="pencil-alt"></fa-icon>
+                    <span class="d-none d-md-inline" jhiTranslate="entity.action.edit">Edit</span>
+                  </a>
+
+                  <button type="submit" (click)="delete(claimNotification)" class="btn btn-danger btn-sm" data-cy="entityDeleteButton">
+                    <fa-icon icon="times"></fa-icon>
+                    <span class="d-none d-md-inline" jhiTranslate="entity.action.delete">Delete</span>
+                  </button>
+                </div>
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  }
+  @if (claimNotifications().length > 0) {
+    <div>
+      <div class="d-flex justify-content-center">
+        <jhi-item-count [params]="{ page: page, totalItems: totalItems, itemsPerPage: itemsPerPage }" />
+      </div>
+
+      <div class="d-flex justify-content-center">
+        <ngb-pagination
+          [collectionSize]="totalItems"
+          [page]="page"
+          [pageSize]="itemsPerPage"
+          [maxSize]="5"
+          [rotate]="true"
+          [boundaryLinks]="true"
+          (pageChange)="navigateToPage($event)"
+        ></ngb-pagination>
+      </div>
+    </div>
+  }
+</div>

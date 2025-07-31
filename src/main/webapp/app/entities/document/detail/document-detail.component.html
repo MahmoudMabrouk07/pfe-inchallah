@@ -1,0 +1,58 @@
+<div class="d-flex justify-content-center">
+  <div class="col-8">
+    @if (document(); as documentRef) {
+      <div>
+        <h2 data-cy="documentDetailsHeading"><span jhiTranslate="claimtechApp.document.detail.title">Document</span></h2>
+
+        <hr />
+
+        <jhi-alert-error />
+
+        <jhi-alert />
+
+        <dl class="row-md jh-entity-details">
+          <dt><span jhiTranslate="claimtechApp.document.id">Id</span></dt>
+          <dd>
+            <span>{{ documentRef.id }}</span>
+          </dd>
+          <dt><span jhiTranslate="claimtechApp.document.fileName">File Name</span></dt>
+          <dd>
+            <span>{{ documentRef.fileName }}</span>
+          </dd>
+          <dt><span jhiTranslate="claimtechApp.document.type">Type</span></dt>
+          <dd>
+            <span>{{ documentRef.type }}</span>
+          </dd>
+          <dt><span jhiTranslate="claimtechApp.document.link">Link</span></dt>
+          <dd>
+            <span>{{ documentRef.link }}</span>
+          </dd>
+          <dt><span jhiTranslate="claimtechApp.document.dateUpload">Date Upload</span></dt>
+          <dd>
+            <span>{{ documentRef.dateUpload | formatMediumDatetime }}</span>
+          </dd>
+          <dt><span jhiTranslate="claimtechApp.document.uploadedBy">Uploaded By</span></dt>
+          <dd>
+            <span>{{ documentRef.uploadedBy }}</span>
+          </dd>
+          <dt><span jhiTranslate="claimtechApp.document.claim">Claim</span></dt>
+          <dd>
+            @if (document()!.claim) {
+              <div>
+                <a [routerLink]="['/claim', document()!.claim?.id, 'view']">{{ documentRef.claim?.id }}</a>
+              </div>
+            }
+          </dd>
+        </dl>
+
+        <button type="submit" (click)="previousState()" class="btn btn-info" data-cy="entityDetailsBackButton">
+          <fa-icon icon="arrow-left"></fa-icon>&nbsp;<span jhiTranslate="entity.action.back">Back</span>
+        </button>
+
+        <button type="button" [routerLink]="['/document', documentRef.id, 'edit']" class="btn btn-primary">
+          <fa-icon icon="pencil-alt"></fa-icon>&nbsp;<span jhiTranslate="entity.action.edit">Edit</span>
+        </button>
+      </div>
+    }
+  </div>
+</div>

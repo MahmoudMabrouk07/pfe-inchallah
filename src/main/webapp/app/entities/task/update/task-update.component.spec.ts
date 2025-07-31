@@ -1,0 +1,164 @@
+import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { HttpResponse, provideHttpClient } from '@angular/common/http';
+import { FormBuilder } from '@angular/forms';
+import { ActivatedRoute } from '@angular/router';
+import { Subject, from, of } from 'rxjs';
+
+import { IWorkflowInstance } from 'app/entities/workflow-instance/workflow-instance.model';
+import { WorkflowInstanceService } from 'app/entities/workflow-instance/service/workflow-instance.service';
+import { TaskService } from '../service/task.service';
+import { ITask } from '../task.model';
+import { TaskFormService } from './task-form.service';
+
+import { TaskUpdateComponent } from './task-update.component';
+
+describe('Task Management Update Component', () => {
+  let comp: TaskUpdateComponent;
+  let fixture: ComponentFixture<TaskUpdateComponent>;
+  let activatedRoute: ActivatedRoute;
+  let taskFormService: TaskFormService;
+  let taskService: TaskService;
+  let workflowInstanceService: WorkflowInstanceService;
+
+  beforeEach(() => {
+    TestBed.configureTestingModule({
+      imports: [TaskUpdateComponent],
+      providers: [
+        provideHttpClient(),
+        FormBuilder,
+        {
+          provide: ActivatedRoute,
+          useValue: {
+            params: from([{}]),
+          },
+        },
+      ],
+    })
+      .overrideTemplate(TaskUpdateComponent, '')
+      .compileComponents();
+
+    fixture = TestBed.createComponent(TaskUpdateComponent);
+    activatedRoute = TestBed.inject(ActivatedRoute);
+    taskFormService = TestBed.inject(TaskFormService);
+    taskService = TestBed.inject(TaskService);
+    workflowInstanceService = TestBed.inject(WorkflowInstanceService);
+
+    comp = fixture.componentInstance;
+  });
+
+  describe('ngOnInit', () => {
+    it('should call WorkflowInstance query and add missing value', () => {
+      const task: ITask = { id: 22244 };
+      const workflowInstance: IWorkflowInstance = { id: 15006 };
+      task.workflowInstance = workflowInstance;
+
+      const workflowInstanceCollection: IWorkflowInstance[] = [{ id: 15006 }];
+      jest.spyOn(workflowInstanceService, 'query').mockReturnValue(of(new HttpResponse({ body: workflowInstanceCollection })));
+      const additionalWorkflowInstances = [workflowInstance];
+      const expectedCollection: IWorkflowInstance[] = [...additionalWorkflowInstances, ...workflowInstanceCollection];
+      jest.spyOn(workflowInstanceService, 'addWorkflowInstanceToCollectionIfMissing').mockReturnValue(expectedCollection);
+
+      activatedRoute.data = of({ task });
+      comp.ngOnInit();
+
+      expect(workflowInstanceService.query).toHaveBeenCalled();
+      expect(workflowInstanceService.addWorkflowInstanceToCollectionIfMissing).toHaveBeenCalledWith(
+        workflowInstanceCollection,
+        ...additionalWorkflowInstances.map(expect.objectContaining),
+      );
+      expect(comp.workflowInstancesSharedCollection).toEqual(expectedCollection);
+    });
+
+    it('should update editForm', () => {
+      const task: ITask = { id: 22244 };
+      const workflowInstance: IWorkflowInstance = { id: 15006 };
+      task.workflowInstance = workflowInstance;
+
+      activatedRoute.data = of({ task });
+      comp.ngOnInit();
+
+      expect(comp.workflowInstancesSharedCollection).toContainEqual(workflowInstance);
+      expect(comp.task).toEqual(task);
+    });
+  });
+
+  describe('save', () => {
+    it('should call update service on save for existing entity', () => {
+      // GIVEN
+      const saveSubject = new Subject<HttpResponse<ITask>>();
+      const task = { id: 25192 };
+      jest.spyOn(taskFormService, 'getTask').mockReturnValue(task);
+      jest.spyOn(taskService, 'update').mockReturnValue(saveSubject);
+      jest.spyOn(comp, 'previousState');
+      activatedRoute.data = of({ task });
+      comp.ngOnInit();
+
+      // WHEN
+      comp.save();
+      expect(comp.isSaving).toEqual(true);
+      saveSubject.next(new HttpResponse({ body: task }));
+      saveSubject.complete();
+
+      // THEN
+      expect(taskFormService.getTask).toHaveBeenCalled();
+      expect(comp.previousState).toHaveBeenCalled();
+      expect(taskService.update).toHaveBeenCalledWith(expect.objectContaining(task));
+      expect(comp.isSaving).toEqual(false);
+    });
+
+    it('should call create service on save for new entity', () => {
+      // GIVEN
+      const saveSubject = new Subject<HttpResponse<ITask>>();
+      const task = { id: 25192 };
+      jest.spyOn(taskFormService, 'getTask').mockReturnValue({ id: null });
+      jest.spyOn(taskService, 'create').mockReturnValue(saveSubject);
+      jest.spyOn(comp, 'previousState');
+      activatedRoute.data = of({ task: null });
+      comp.ngOnInit();
+
+      // WHEN
+      comp.save();
+      expect(comp.isSaving).toEqual(true);
+      saveSubject.next(new HttpResponse({ body: task }));
+      saveSubject.complete();
+
+      // THEN
+      expect(taskFormService.getTask).toHaveBeenCalled();
+      expect(taskService.create).toHaveBeenCalled();
+      expect(comp.isSaving).toEqual(false);
+      expect(comp.previousState).toHaveBeenCalled();
+    });
+
+    it('should set isSaving to false on error', () => {
+      // GIVEN
+      const saveSubject = new Subject<HttpResponse<ITask>>();
+      const task = { id: 25192 };
+      jest.spyOn(taskService, 'update').mockReturnValue(saveSubject);
+      jest.spyOn(comp, 'previousState');
+      activatedRoute.data = of({ task });
+      comp.ngOnInit();
+
+      // WHEN
+      comp.save();
+      expect(comp.isSaving).toEqual(true);
+      saveSubject.error('This is an error!');
+
+      // THEN
+      expect(taskService.update).toHaveBeenCalled();
+      expect(comp.isSaving).toEqual(false);
+      expect(comp.previousState).not.toHaveBeenCalled();
+    });
+  });
+
+  describe('Compare relationships', () => {
+    describe('compareWorkflowInstance', () => {
+      it('should forward to workflowInstanceService', () => {
+        const entity = { id: 15006 };
+        const entity2 = { id: 21506 };
+        jest.spyOn(workflowInstanceService, 'compareWorkflowInstance');
+        comp.compareWorkflowInstance(entity, entity2);
+        expect(workflowInstanceService.compareWorkflowInstance).toHaveBeenCalledWith(entity, entity2);
+      });
+    });
+  });
+});

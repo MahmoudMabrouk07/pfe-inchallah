@@ -1,0 +1,44 @@
+{
+  "annotations": {
+    "changelogDate": "20250731223404"
+  },
+  "applications": ["claimtech"],
+  "dto": "mapstruct",
+  "fields": [
+    {
+      "fieldName": "id",
+      "fieldType": "Long"
+    },
+    {
+      "fieldName": "name",
+      "fieldType": "String",
+      "fieldValidateRules": ["required"]
+    },
+    {
+      "fieldName": "type",
+      "fieldType": "String",
+      "fieldValidateRules": ["required"]
+    }
+  ],
+  "jpaMetamodelFiltering": true,
+  "name": "TemplateNotification",
+  "pagination": "pagination",
+  "relationships": [
+    {
+      "otherEntityName": "notificationChannel",
+      "otherEntityRelationshipName": "templateNotification",
+      "relationshipName": "notificationChannel",
+      "relationshipSide": "left",
+      "relationshipType": "one-to-many"
+    },
+    {
+      "otherEntityName": "notificationChannelTemplate",
+      "otherEntityRelationshipName": "templateNotification",
+      "relationshipName": "notificationChannelTemplate",
+      "relationshipSide": "right",
+      "relationshipType": "one-to-many"
+    }
+  ],
+  "searchEngine": "no",
+  "service": "serviceImpl"
+}

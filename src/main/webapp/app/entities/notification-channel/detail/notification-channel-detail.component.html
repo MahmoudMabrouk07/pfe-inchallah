@@ -1,0 +1,50 @@
+<div class="d-flex justify-content-center">
+  <div class="col-8">
+    @if (notificationChannel(); as notificationChannelRef) {
+      <div>
+        <h2 data-cy="notificationChannelDetailsHeading">
+          <span jhiTranslate="claimtechApp.notificationChannel.detail.title">Notification Channel</span>
+        </h2>
+
+        <hr />
+
+        <jhi-alert-error />
+
+        <jhi-alert />
+
+        <dl class="row-md jh-entity-details">
+          <dt><span jhiTranslate="claimtechApp.notificationChannel.id">Id</span></dt>
+          <dd>
+            <span>{{ notificationChannelRef.id }}</span>
+          </dd>
+          <dt><span jhiTranslate="claimtechApp.notificationChannel.notificationType">Notification Type</span></dt>
+          <dd>
+            <span>{{ notificationChannelRef.notificationType }}</span>
+          </dd>
+          <dt><span jhiTranslate="claimtechApp.notificationChannel.configuration">Configuration</span></dt>
+          <dd>
+            <span>{{ notificationChannelRef.configuration }}</span>
+          </dd>
+          <dt><span jhiTranslate="claimtechApp.notificationChannel.templateNotification">Template Notification</span></dt>
+          <dd>
+            @if (notificationChannel()!.templateNotification) {
+              <div>
+                <a [routerLink]="['/template-notification', notificationChannel()!.templateNotification?.id, 'view']">{{
+                  notificationChannelRef.templateNotification?.id
+                }}</a>
+              </div>
+            }
+          </dd>
+        </dl>
+
+        <button type="submit" (click)="previousState()" class="btn btn-info" data-cy="entityDetailsBackButton">
+          <fa-icon icon="arrow-left"></fa-icon>&nbsp;<span jhiTranslate="entity.action.back">Back</span>
+        </button>
+
+        <button type="button" [routerLink]="['/notification-channel', notificationChannelRef.id, 'edit']" class="btn btn-primary">
+          <fa-icon icon="pencil-alt"></fa-icon>&nbsp;<span jhiTranslate="entity.action.edit">Edit</span>
+        </button>
+      </div>
+    }
+  </div>
+</div>
