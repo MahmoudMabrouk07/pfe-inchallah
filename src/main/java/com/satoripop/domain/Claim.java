@@ -4,7 +4,7 @@ import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import com.satoripop.domain.enumeration.ClaimPriority;
 import com.satoripop.domain.enumeration.ClaimStatus;
 import jakarta.persistence.*;
-import jakarta.validation.constraints.*;
+import jakarta.validation.constraints.NotNull;
 import java.io.Serializable;
 import java.time.Instant;
 import java.util.HashSet;
@@ -85,6 +85,10 @@ public class Claim implements Serializable {
     @ManyToOne(fetch = FetchType.LAZY)
     @JsonIgnoreProperties(value = { "user", "claimNotifications", "organization", "claims" }, allowSetters = true)
     private Administrator administrator;
+
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JsonIgnoreProperties(value = { "user", "claimNotifications", "organization", "claims" }, allowSetters = true)
+    private Claim claim;
 
     @ManyToOne(fetch = FetchType.LAZY)
     @JsonIgnoreProperties(value = { "fraudDetections", "claims" }, allowSetters = true)

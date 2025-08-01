@@ -7,11 +7,9 @@ import com.satoripop.service.criteria.ClaimCriteria;
 import com.satoripop.service.dto.ClaimDTO;
 import com.satoripop.web.rest.errors.BadRequestAlertException;
 import jakarta.validation.Valid;
-import jakarta.validation.constraints.NotNull;
 import java.net.URI;
 import java.net.URISyntaxException;
 import java.util.List;
-import java.util.Objects;
 import java.util.Optional;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -60,6 +58,7 @@ public class ClaimResource {
      * @throws URISyntaxException if the Location URI syntax is incorrect.
      */
     @PostMapping("")
+    //    @PreAuthorize("hasRole('CUSTOMER')")
     public ResponseEntity<ClaimDTO> createClaim(@Valid @RequestBody ClaimDTO claimDTO) throws URISyntaxException {
         LOG.debug("REST request to save Claim : {}", claimDTO);
         if (claimDTO.getId() != null) {
@@ -71,74 +70,74 @@ public class ClaimResource {
             .body(claimDTO);
     }
 
-    /**
-     * {@code PUT  /claims/:id} : Updates an existing claim.
-     *
-     * @param id the id of the claimDTO to save.
-     * @param claimDTO the claimDTO to update.
-     * @return the {@link ResponseEntity} with status {@code 200 (OK)} and with body the updated claimDTO,
-     * or with status {@code 400 (Bad Request)} if the claimDTO is not valid,
-     * or with status {@code 500 (Internal Server Error)} if the claimDTO couldn't be updated.
-     * @throws URISyntaxException if the Location URI syntax is incorrect.
-     */
-    @PutMapping("/{id}")
-    public ResponseEntity<ClaimDTO> updateClaim(
-        @PathVariable(value = "id", required = false) final Long id,
-        @Valid @RequestBody ClaimDTO claimDTO
-    ) throws URISyntaxException {
-        LOG.debug("REST request to update Claim : {}, {}", id, claimDTO);
-        if (claimDTO.getId() == null) {
-            throw new BadRequestAlertException("Invalid id", ENTITY_NAME, "idnull");
-        }
-        if (!Objects.equals(id, claimDTO.getId())) {
-            throw new BadRequestAlertException("Invalid ID", ENTITY_NAME, "idinvalid");
-        }
+    //    /**
+    //     * {@code PUT  /claims/:id} : Updates an existing claim.
+    //     *
+    //     * @param id the id of the claimDTO to save.
+    //     * @param claimDTO the claimDTO to update.
+    //     * @return the {@link ResponseEntity} with status {@code 200 (OK)} and with body the updated claimDTO,
+    //     * or with status {@code 400 (Bad Request)} if the claimDTO is not valid,
+    //     * or with status {@code 500 (Internal Server Error)} if the claimDTO couldn't be updated.
+    //     * @throws URISyntaxException if the Location URI syntax is incorrect.
+    //     */
+    //    @PutMapping("/{id}")
+    //    public ResponseEntity<ClaimDTO> updateClaim(
+    //        @PathVariable(value = "id", required = false) final Long id,
+    //        @Valid @RequestBody ClaimDTO claimDTO
+    //    ) throws URISyntaxException {
+    //        LOG.debug("REST request to update Claim : {}, {}", id, claimDTO);
+    //        if (claimDTO.getId() == null) {
+    //            throw new BadRequestAlertException("Invalid id", ENTITY_NAME, "idnull");
+    //        }
+    //        if (!Objects.equals(id, claimDTO.getId())) {
+    //            throw new BadRequestAlertException("Invalid ID", ENTITY_NAME, "idinvalid");
+    //        }
+    //
+    //        if (!claimRepository.existsById(id)) {
+    //            throw new BadRequestAlertException("Entity not found", ENTITY_NAME, "idnotfound");
+    //        }
+    //
+    //        claimDTO = claimService.update(claimDTO);
+    //        return ResponseEntity.ok()
+    //            .headers(HeaderUtil.createEntityUpdateAlert(applicationName, true, ENTITY_NAME, claimDTO.getId().toString()))
+    //            .body(claimDTO);
+    //    }
 
-        if (!claimRepository.existsById(id)) {
-            throw new BadRequestAlertException("Entity not found", ENTITY_NAME, "idnotfound");
-        }
-
-        claimDTO = claimService.update(claimDTO);
-        return ResponseEntity.ok()
-            .headers(HeaderUtil.createEntityUpdateAlert(applicationName, true, ENTITY_NAME, claimDTO.getId().toString()))
-            .body(claimDTO);
-    }
-
-    /**
-     * {@code PATCH  /claims/:id} : Partial updates given fields of an existing claim, field will ignore if it is null
-     *
-     * @param id the id of the claimDTO to save.
-     * @param claimDTO the claimDTO to update.
-     * @return the {@link ResponseEntity} with status {@code 200 (OK)} and with body the updated claimDTO,
-     * or with status {@code 400 (Bad Request)} if the claimDTO is not valid,
-     * or with status {@code 404 (Not Found)} if the claimDTO is not found,
-     * or with status {@code 500 (Internal Server Error)} if the claimDTO couldn't be updated.
-     * @throws URISyntaxException if the Location URI syntax is incorrect.
-     */
-    @PatchMapping(value = "/{id}", consumes = { "application/json", "application/merge-patch+json" })
-    public ResponseEntity<ClaimDTO> partialUpdateClaim(
-        @PathVariable(value = "id", required = false) final Long id,
-        @NotNull @RequestBody ClaimDTO claimDTO
-    ) throws URISyntaxException {
-        LOG.debug("REST request to partial update Claim partially : {}, {}", id, claimDTO);
-        if (claimDTO.getId() == null) {
-            throw new BadRequestAlertException("Invalid id", ENTITY_NAME, "idnull");
-        }
-        if (!Objects.equals(id, claimDTO.getId())) {
-            throw new BadRequestAlertException("Invalid ID", ENTITY_NAME, "idinvalid");
-        }
-
-        if (!claimRepository.existsById(id)) {
-            throw new BadRequestAlertException("Entity not found", ENTITY_NAME, "idnotfound");
-        }
-
-        Optional<ClaimDTO> result = claimService.partialUpdate(claimDTO);
-
-        return ResponseUtil.wrapOrNotFound(
-            result,
-            HeaderUtil.createEntityUpdateAlert(applicationName, true, ENTITY_NAME, claimDTO.getId().toString())
-        );
-    }
+    //    /**
+    //     * {@code PATCH  /claims/:id} : Partial updates given fields of an existing claim, field will ignore if it is null
+    //     *
+    //     * @param id the id of the claimDTO to save.
+    //     * @param claimDTO the claimDTO to update.
+    //     * @return the {@link ResponseEntity} with status {@code 200 (OK)} and with body the updated claimDTO,
+    //     * or with status {@code 400 (Bad Request)} if the claimDTO is not valid,
+    //     * or with status {@code 404 (Not Found)} if the claimDTO is not found,
+    //     * or with status {@code 500 (Internal Server Error)} if the claimDTO couldn't be updated.
+    //     * @throws URISyntaxException if the Location URI syntax is incorrect.
+    //     */
+    //    @PatchMapping(value = "/{id}", consumes = { "application/json", "application/merge-patch+json" })
+    //    public ResponseEntity<ClaimDTO> partialUpdateClaim(
+    //        @PathVariable(value = "id", required = false) final Long id,
+    //        @NotNull @RequestBody ClaimDTO claimDTO
+    //    ) throws URISyntaxException {
+    //        LOG.debug("REST request to partial update Claim partially : {}, {}", id, claimDTO);
+    //        if (claimDTO.getId() == null) {
+    //            throw new BadRequestAlertException("Invalid id", ENTITY_NAME, "idnull");
+    //        }
+    //        if (!Objects.equals(id, claimDTO.getId())) {
+    //            throw new BadRequestAlertException("Invalid ID", ENTITY_NAME, "idinvalid");
+    //        }
+    //
+    //        if (!claimRepository.existsById(id)) {
+    //            throw new BadRequestAlertException("Entity not found", ENTITY_NAME, "idnotfound");
+    //        }
+    //
+    //        Optional<ClaimDTO> result = claimService.partialUpdate(claimDTO);
+    //
+    //        return ResponseUtil.wrapOrNotFound(
+    //            result,
+    //            HeaderUtil.createEntityUpdateAlert(applicationName, true, ENTITY_NAME, claimDTO.getId().toString())
+    //        );
+    //    }
 
     /**
      * {@code GET  /claims} : get all the claims.
@@ -178,6 +177,7 @@ public class ClaimResource {
      * @return the {@link ResponseEntity} with status {@code 200 (OK)} and with body the claimDTO, or with status {@code 404 (Not Found)}.
      */
     @GetMapping("/{id}")
+    //    @PreAuthorize("hasRole('ADMIN') and hasRole('AGENT')")
     public ResponseEntity<ClaimDTO> getClaim(@PathVariable("id") Long id) {
         LOG.debug("REST request to get Claim : {}", id);
         Optional<ClaimDTO> claimDTO = claimService.findOne(id);

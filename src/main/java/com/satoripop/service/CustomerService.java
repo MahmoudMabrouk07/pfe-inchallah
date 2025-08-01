@@ -55,4 +55,6 @@ public interface CustomerService {
      * @param id the id of the entity.
      */
     void delete(Long id);
+
+    Optional<CustomerDTO> findByUserLogin(String login);
 }

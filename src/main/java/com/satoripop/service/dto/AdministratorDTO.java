@@ -22,6 +22,10 @@ public class AdministratorDTO implements Serializable {
     private String email;
 
     @NotNull
+    @Pattern(regexp = "\\d{8}", message = "Le CIN doit contenir exactement 8 chiffres")
+    private String cin;
+
+    @NotNull
     private String password;
 
     private String phoneNumber;
@@ -63,6 +67,14 @@ public class AdministratorDTO implements Serializable {
 
     public void setEmail(String email) {
         this.email = email;
+    }
+
+    public String getCin() {
+        return cin;
+    }
+
+    public void setCin(String cin) {
+        this.cin = cin;
     }
 
     public String getPassword() {
@@ -134,6 +146,7 @@ public class AdministratorDTO implements Serializable {
             ", firstName='" + getFirstName() + "'" +
             ", lastName='" + getLastName() + "'" +
             ", email='" + getEmail() + "'" +
+            ", cin='" + getCin() + "'" +
             ", password='" + getPassword() + "'" +
             ", phoneNumber='" + getPhoneNumber() + "'" +
             ", department='" + getDepartment() + "'" +

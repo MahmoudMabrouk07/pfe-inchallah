@@ -7,29 +7,28 @@ import com.satoripop.service.criteria.AgentCriteria;
 import com.satoripop.service.dto.AgentDTO;
 import com.satoripop.web.rest.errors.BadRequestAlertException;
 import jakarta.validation.Valid;
-import jakarta.validation.constraints.NotNull;
-import java.net.URI;
 import java.net.URISyntaxException;
 import java.util.List;
 import java.util.Objects;
-import java.util.Optional;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.http.HttpHeaders;
+import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.servlet.support.ServletUriComponentsBuilder;
 import tech.jhipster.web.util.HeaderUtil;
 import tech.jhipster.web.util.PaginationUtil;
-import tech.jhipster.web.util.ResponseUtil;
 
 /**
  * REST controller for managing {@link com.satoripop.domain.Agent}.
  */
 @RestController
+@PreAuthorize("hasRole('ADMIN')")
 @RequestMapping("/api/agents")
 public class AgentResource {
 
@@ -53,25 +52,6 @@ public class AgentResource {
     }
 
     /**
-     * {@code POST  /agents} : Create a new agent.
-     *
-     * @param agentDTO the agentDTO to create.
-     * @return the {@link ResponseEntity} with status {@code 201 (Created)} and with body the new agentDTO, or with status {@code 400 (Bad Request)} if the agent has already an ID.
-     * @throws URISyntaxException if the Location URI syntax is incorrect.
-     */
-    @PostMapping("")
-    public ResponseEntity<AgentDTO> createAgent(@Valid @RequestBody AgentDTO agentDTO) throws URISyntaxException {
-        LOG.debug("REST request to save Agent : {}", agentDTO);
-        if (agentDTO.getId() != null) {
-            throw new BadRequestAlertException("A new agent cannot already have an ID", ENTITY_NAME, "idexists");
-        }
-        agentDTO = agentService.save(agentDTO);
-        return ResponseEntity.created(new URI("/api/agents/" + agentDTO.getId()))
-            .headers(HeaderUtil.createEntityCreationAlert(applicationName, true, ENTITY_NAME, agentDTO.getId().toString()))
-            .body(agentDTO);
-    }
-
-    /**
      * {@code PUT  /agents/:id} : Updates an existing agent.
      *
      * @param id the id of the agentDTO to save.
@@ -82,6 +62,7 @@ public class AgentResource {
      * @throws URISyntaxException if the Location URI syntax is incorrect.
      */
     @PutMapping("/{id}")
+    @PreAuthorize("hasRole('ADMIN')")
     public ResponseEntity<AgentDTO> updateAgent(
         @PathVariable(value = "id", required = false) final Long id,
         @Valid @RequestBody AgentDTO agentDTO
@@ -105,42 +86,6 @@ public class AgentResource {
     }
 
     /**
-     * {@code PATCH  /agents/:id} : Partial updates given fields of an existing agent, field will ignore if it is null
-     *
-     * @param id the id of the agentDTO to save.
-     * @param agentDTO the agentDTO to update.
-     * @return the {@link ResponseEntity} with status {@code 200 (OK)} and with body the updated agentDTO,
-     * or with status {@code 400 (Bad Request)} if the agentDTO is not valid,
-     * or with status {@code 404 (Not Found)} if the agentDTO is not found,
-     * or with status {@code 500 (Internal Server Error)} if the agentDTO couldn't be updated.
-     * @throws URISyntaxException if the Location URI syntax is incorrect.
-     */
-    @PatchMapping(value = "/{id}", consumes = { "application/json", "application/merge-patch+json" })
-    public ResponseEntity<AgentDTO> partialUpdateAgent(
-        @PathVariable(value = "id", required = false) final Long id,
-        @NotNull @RequestBody AgentDTO agentDTO
-    ) throws URISyntaxException {
-        LOG.debug("REST request to partial update Agent partially : {}, {}", id, agentDTO);
-        if (agentDTO.getId() == null) {
-            throw new BadRequestAlertException("Invalid id", ENTITY_NAME, "idnull");
-        }
-        if (!Objects.equals(id, agentDTO.getId())) {
-            throw new BadRequestAlertException("Invalid ID", ENTITY_NAME, "idinvalid");
-        }
-
-        if (!agentRepository.existsById(id)) {
-            throw new BadRequestAlertException("Entity not found", ENTITY_NAME, "idnotfound");
-        }
-
-        Optional<AgentDTO> result = agentService.partialUpdate(agentDTO);
-
-        return ResponseUtil.wrapOrNotFound(
-            result,
-            HeaderUtil.createEntityUpdateAlert(applicationName, true, ENTITY_NAME, agentDTO.getId().toString())
-        );
-    }
-
-    /**
      * {@code GET  /agents} : get all the agents.
      *
      * @param pageable the pagination information.
@@ -148,6 +93,7 @@ public class AgentResource {
      * @return the {@link ResponseEntity} with status {@code 200 (OK)} and the list of agents in body.
      */
     @GetMapping("")
+    @PreAuthorize("hasRole('ADMIN')")
     public ResponseEntity<List<AgentDTO>> getAllAgents(
         AgentCriteria criteria,
         @org.springdoc.core.annotations.ParameterObject Pageable pageable
@@ -165,23 +111,12 @@ public class AgentResource {
      * @param criteria the criteria which the requested entities should match.
      * @return the {@link ResponseEntity} with status {@code 200 (OK)} and the count in body.
      */
+
     @GetMapping("/count")
+    @PreAuthorize("hasRole('ADMIN')")
     public ResponseEntity<Long> countAgents(AgentCriteria criteria) {
         LOG.debug("REST request to count Agents by criteria: {}", criteria);
         return ResponseEntity.ok().body(agentQueryService.countByCriteria(criteria));
-    }
-
-    /**
-     * {@code GET  /agents/:id} : get the "id" agent.
-     *
-     * @param id the id of the agentDTO to retrieve.
-     * @return the {@link ResponseEntity} with status {@code 200 (OK)} and with body the agentDTO, or with status {@code 404 (Not Found)}.
-     */
-    @GetMapping("/{id}")
-    public ResponseEntity<AgentDTO> getAgent(@PathVariable("id") Long id) {
-        LOG.debug("REST request to get Agent : {}", id);
-        Optional<AgentDTO> agentDTO = agentService.findOne(id);
-        return ResponseUtil.wrapOrNotFound(agentDTO);
     }
 
     /**
@@ -191,11 +126,31 @@ public class AgentResource {
      * @return the {@link ResponseEntity} with status {@code 204 (NO_CONTENT)}.
      */
     @DeleteMapping("/{id}")
+    @PreAuthorize("hasRole('ADMIN')")
     public ResponseEntity<Void> deleteAgent(@PathVariable("id") Long id) {
         LOG.debug("REST request to delete Agent : {}", id);
         agentService.delete(id);
         return ResponseEntity.noContent()
             .headers(HeaderUtil.createEntityDeletionAlert(applicationName, true, ENTITY_NAME, id.toString()))
             .build();
+    }
+
+    /**
+     * POST  /agents/organization/{organizationId} : Create an agent and associate it with an organization.
+     * Only administrators can perform this action.
+     *
+     * @param agentDTO the agent to create
+     * @param organizationId the id of the organization to associate with
+     * @return the ResponseEntity with status 201 (Created) and the created AgentDTO
+     */
+    @PostMapping("/agents/organization/{organizationId}")
+    @PreAuthorize("hasRole('ADMIN')")
+    public ResponseEntity<AgentDTO> createAgentAndAssociateWithOrganization(
+        @Valid @RequestBody AgentDTO agentDTO,
+        @PathVariable Long organizationId
+    ) {
+        LOG.debug("REST request to create Agent and associate with Organization : {}", agentDTO);
+        AgentDTO result = agentService.createAndAssociateWithOrganization(agentDTO, organizationId);
+        return ResponseEntity.status(HttpStatus.CREATED).body(result);
     }
 }

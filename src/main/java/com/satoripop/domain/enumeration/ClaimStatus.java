@@ -6,7 +6,9 @@ package com.satoripop.domain.enumeration;
 public enum ClaimStatus {
     NEW,
     IN_PROGRESS,
-    RESOLVED,
+    PENDING,
+    OPEN,
     REJECTED,
     COMPLETED,
+    CLOSED,
 }

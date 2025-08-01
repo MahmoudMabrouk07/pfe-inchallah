@@ -1,12 +1,19 @@
 package com.satoripop.service.dto;
 
-import jakarta.validation.constraints.*;
+import jakarta.validation.constraints.NotNull;
+import jakarta.validation.constraints.Pattern;
 import java.io.Serializable;
 import java.util.Objects;
+import lombok.Getter;
+import lombok.NoArgsConstructor;
+import lombok.Setter;
 
 /**
  * A DTO for the {@link com.satoripop.domain.Agent} entity.
  */
+@Getter
+@Setter
+@NoArgsConstructor
 @SuppressWarnings("common-java:DuplicatedBlocks")
 public class AgentDTO implements Serializable {
 
@@ -20,6 +27,10 @@ public class AgentDTO implements Serializable {
 
     @NotNull
     private String email;
+
+    @NotNull
+    @Pattern(regexp = "\\d{8}", message = "Le CIN doit contenir exactement 8 chiffres")
+    private String cin;
 
     @NotNull
     private String password;
@@ -63,6 +74,14 @@ public class AgentDTO implements Serializable {
 
     public void setEmail(String email) {
         this.email = email;
+    }
+
+    public String getCin() {
+        return cin;
+    }
+
+    public void setCin(String cin) {
+        this.cin = cin;
     }
 
     public String getPassword() {
@@ -134,6 +153,7 @@ public class AgentDTO implements Serializable {
             ", firstName='" + getFirstName() + "'" +
             ", lastName='" + getLastName() + "'" +
             ", email='" + getEmail() + "'" +
+            ", cin='" + getCin() + "'" +
             ", password='" + getPassword() + "'" +
             ", phoneNumber='" + getPhoneNumber() + "'" +
             ", role='" + getRole() + "'" +

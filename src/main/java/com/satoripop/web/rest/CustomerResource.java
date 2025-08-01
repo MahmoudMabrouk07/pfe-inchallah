@@ -1,6 +1,7 @@
 package com.satoripop.web.rest;
 
 import com.satoripop.repository.CustomerRepository;
+import com.satoripop.security.SecurityUtils;
 import com.satoripop.service.CustomerQueryService;
 import com.satoripop.service.CustomerService;
 import com.satoripop.service.criteria.CustomerCriteria;
@@ -20,6 +21,7 @@ import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.http.HttpHeaders;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.servlet.support.ServletUriComponentsBuilder;
 import tech.jhipster.web.util.HeaderUtil;
@@ -64,6 +66,7 @@ public class CustomerResource {
      * @throws URISyntaxException if the Location URI syntax is incorrect.
      */
     @PostMapping("")
+    @PreAuthorize("hasRole('ADMIN') or hasRole('CUSTOMER')")
     public ResponseEntity<CustomerDTO> createCustomer(@Valid @RequestBody CustomerDTO customerDTO) throws URISyntaxException {
         LOG.debug("REST request to save Customer : {}", customerDTO);
         if (customerDTO.getId() != null) {
@@ -86,6 +89,7 @@ public class CustomerResource {
      * @throws URISyntaxException if the Location URI syntax is incorrect.
      */
     @PutMapping("/{id}")
+    @PreAuthorize("hasRole('ADMIN')")
     public ResponseEntity<CustomerDTO> updateCustomer(
         @PathVariable(value = "id", required = false) final Long id,
         @Valid @RequestBody CustomerDTO customerDTO
@@ -119,6 +123,7 @@ public class CustomerResource {
      * or with status {@code 500 (Internal Server Error)} if the customerDTO couldn't be updated.
      * @throws URISyntaxException if the Location URI syntax is incorrect.
      */
+    @PreAuthorize("hasRole('ADMIN') or hasRole('CUSTOMER')")
     @PatchMapping(value = "/{id}", consumes = { "application/json", "application/merge-patch+json" })
     public ResponseEntity<CustomerDTO> partialUpdateCustomer(
         @PathVariable(value = "id", required = false) final Long id,
@@ -176,30 +181,27 @@ public class CustomerResource {
     }
 
     /**
-     * {@code GET  /customers/:id} : get the "id" customer.
-     *
-     * @param id the id of the customerDTO to retrieve.
-     * @return the {@link ResponseEntity} with status {@code 200 (OK)} and with body the customerDTO, or with status {@code 404 (Not Found)}.
-     */
-    @GetMapping("/{id}")
-    public ResponseEntity<CustomerDTO> getCustomer(@PathVariable("id") Long id) {
-        LOG.debug("REST request to get Customer : {}", id);
-        Optional<CustomerDTO> customerDTO = customerService.findOne(id);
-        return ResponseUtil.wrapOrNotFound(customerDTO);
-    }
-
-    /**
      * {@code DELETE  /customers/:id} : delete the "id" customer.
      *
      * @param id the id of the customerDTO to delete.
      * @return the {@link ResponseEntity} with status {@code 204 (NO_CONTENT)}.
      */
     @DeleteMapping("/{id}")
+    @PreAuthorize("hasRole('ADMIN')")
     public ResponseEntity<Void> deleteCustomer(@PathVariable("id") Long id) {
         LOG.debug("REST request to delete Customer : {}", id);
         customerService.delete(id);
         return ResponseEntity.noContent()
             .headers(HeaderUtil.createEntityDeletionAlert(applicationName, true, ENTITY_NAME, id.toString()))
             .build();
+    }
+
+    //NNNNNEEEEEEED TOKEN
+    @GetMapping("/customers/me")
+    @PreAuthorize("hasRole('CUSTOMER')")
+    public ResponseEntity<CustomerDTO> getMyProfile() {
+        String login = SecurityUtils.getCurrentUserLogin().orElseThrow();
+        Optional<CustomerDTO> customer = customerService.findByUserLogin(login);
+        return customer.map(ResponseEntity::ok).orElse(ResponseEntity.notFound().build());
     }
 }

@@ -5,7 +5,9 @@ import java.util.Objects;
 import java.util.Optional;
 import org.springdoc.core.annotations.ParameterObject;
 import tech.jhipster.service.Criteria;
-import tech.jhipster.service.filter.*;
+import tech.jhipster.service.filter.Filter;
+import tech.jhipster.service.filter.LongFilter;
+import tech.jhipster.service.filter.StringFilter;
 
 /**
  * Criteria class for the {@link com.satoripop.domain.Administrator} entity. This class is used
@@ -30,6 +32,8 @@ public class AdministratorCriteria implements Serializable, Criteria {
 
     private StringFilter email;
 
+    private StringFilter cin;
+
     private StringFilter password;
 
     private StringFilter phoneNumber;
@@ -53,6 +57,7 @@ public class AdministratorCriteria implements Serializable, Criteria {
         this.firstName = other.optionalFirstName().map(StringFilter::copy).orElse(null);
         this.lastName = other.optionalLastName().map(StringFilter::copy).orElse(null);
         this.email = other.optionalEmail().map(StringFilter::copy).orElse(null);
+        this.cin = other.optionalCin().map(StringFilter::copy).orElse(null);
         this.password = other.optionalPassword().map(StringFilter::copy).orElse(null);
         this.phoneNumber = other.optionalPhoneNumber().map(StringFilter::copy).orElse(null);
         this.department = other.optionalDepartment().map(StringFilter::copy).orElse(null);
@@ -142,6 +147,25 @@ public class AdministratorCriteria implements Serializable, Criteria {
 
     public void setEmail(StringFilter email) {
         this.email = email;
+    }
+
+    public StringFilter getCin() {
+        return cin;
+    }
+
+    public Optional<StringFilter> optionalCin() {
+        return Optional.ofNullable(cin);
+    }
+
+    public StringFilter cin() {
+        if (cin == null) {
+            setCin(new StringFilter());
+        }
+        return cin;
+    }
+
+    public void setCin(StringFilter cin) {
+        this.cin = cin;
     }
 
     public StringFilter getPassword() {
@@ -310,6 +334,7 @@ public class AdministratorCriteria implements Serializable, Criteria {
             Objects.equals(firstName, that.firstName) &&
             Objects.equals(lastName, that.lastName) &&
             Objects.equals(email, that.email) &&
+            Objects.equals(cin, that.cin) &&
             Objects.equals(password, that.password) &&
             Objects.equals(phoneNumber, that.phoneNumber) &&
             Objects.equals(department, that.department) &&
@@ -328,6 +353,7 @@ public class AdministratorCriteria implements Serializable, Criteria {
             firstName,
             lastName,
             email,
+            cin,
             password,
             phoneNumber,
             department,
@@ -347,6 +373,7 @@ public class AdministratorCriteria implements Serializable, Criteria {
             optionalFirstName().map(f -> "firstName=" + f + ", ").orElse("") +
             optionalLastName().map(f -> "lastName=" + f + ", ").orElse("") +
             optionalEmail().map(f -> "email=" + f + ", ").orElse("") +
+            optionalCin().map(f -> "cin=" + f + ", ").orElse("") +
             optionalPassword().map(f -> "password=" + f + ", ").orElse("") +
             optionalPhoneNumber().map(f -> "phoneNumber=" + f + ", ").orElse("") +
             optionalDepartment().map(f -> "department=" + f + ", ").orElse("") +

@@ -8,7 +8,6 @@ import com.satoripop.service.dto.OrganizationDTO;
 import com.satoripop.web.rest.errors.BadRequestAlertException;
 import jakarta.validation.Valid;
 import jakarta.validation.constraints.NotNull;
-import java.net.URI;
 import java.net.URISyntaxException;
 import java.util.List;
 import java.util.Objects;
@@ -54,26 +53,6 @@ public class OrganizationResource {
         this.organizationService = organizationService;
         this.organizationRepository = organizationRepository;
         this.organizationQueryService = organizationQueryService;
-    }
-
-    /**
-     * {@code POST  /organizations} : Create a new organization.
-     *
-     * @param organizationDTO the organizationDTO to create.
-     * @return the {@link ResponseEntity} with status {@code 201 (Created)} and with body the new organizationDTO, or with status {@code 400 (Bad Request)} if the organization has already an ID.
-     * @throws URISyntaxException if the Location URI syntax is incorrect.
-     */
-    @PostMapping("")
-    public ResponseEntity<OrganizationDTO> createOrganization(@Valid @RequestBody OrganizationDTO organizationDTO)
-        throws URISyntaxException {
-        LOG.debug("REST request to save Organization : {}", organizationDTO);
-        if (organizationDTO.getId() != null) {
-            throw new BadRequestAlertException("A new organization cannot already have an ID", ENTITY_NAME, "idexists");
-        }
-        organizationDTO = organizationService.save(organizationDTO);
-        return ResponseEntity.created(new URI("/api/organizations/" + organizationDTO.getId()))
-            .headers(HeaderUtil.createEntityCreationAlert(applicationName, true, ENTITY_NAME, organizationDTO.getId().toString()))
-            .body(organizationDTO);
     }
 
     /**

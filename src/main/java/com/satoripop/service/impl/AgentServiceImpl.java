@@ -1,10 +1,13 @@
 package com.satoripop.service.impl;
 
 import com.satoripop.domain.Agent;
+import com.satoripop.domain.Organization;
 import com.satoripop.repository.AgentRepository;
+import com.satoripop.repository.OrganizationRepository;
 import com.satoripop.service.AgentService;
 import com.satoripop.service.dto.AgentDTO;
 import com.satoripop.service.mapper.AgentMapper;
+import jakarta.persistence.EntityNotFoundException;
 import java.util.Optional;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -26,9 +29,12 @@ public class AgentServiceImpl implements AgentService {
 
     private final AgentMapper agentMapper;
 
-    public AgentServiceImpl(AgentRepository agentRepository, AgentMapper agentMapper) {
+    private final OrganizationRepository organizationRepository;
+
+    public AgentServiceImpl(AgentRepository agentRepository, AgentMapper agentMapper, OrganizationRepository organizationRepository) {
         this.agentRepository = agentRepository;
         this.agentMapper = agentMapper;
+        this.organizationRepository = organizationRepository;
     }
 
     @Override
@@ -77,5 +83,21 @@ public class AgentServiceImpl implements AgentService {
     public void delete(Long id) {
         LOG.debug("Request to delete Agent : {}", id);
         agentRepository.deleteById(id);
+    }
+
+    @Override
+    public AgentDTO createAndAssociateWithOrganization(AgentDTO agentDTO, Long organizationId) {
+        LOG.debug("Request to create an Agent and associate it with Organization ID : {}", organizationId);
+
+        Optional<Organization> organizationOptional = organizationRepository.findById(organizationId);
+        if (organizationOptional.isEmpty()) {
+            throw new EntityNotFoundException("Organization not found for ID " + organizationId);
+        }
+
+        Agent agent = agentMapper.toEntity(agentDTO);
+        agent.setOrganization(organizationOptional.get());
+        agent = agentRepository.save(agent);
+
+        return agentMapper.toDto(agent);
     }
 }

@@ -2,7 +2,7 @@ package com.satoripop.domain;
 
 import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import jakarta.persistence.*;
-import jakarta.validation.constraints.*;
+import jakarta.validation.constraints.NotNull;
 import java.io.Serializable;
 import java.util.HashSet;
 import java.util.Set;
@@ -36,6 +36,10 @@ public class Agent implements Serializable {
     @NotNull
     @Column(name = "email", nullable = false)
     private String email;
+
+    @NotNull
+    @Column(name = "cin", nullable = false, unique = true)
+    private String cin;
 
     @NotNull
     @Column(name = "password", nullable = false)
@@ -123,6 +127,14 @@ public class Agent implements Serializable {
 
     public void setEmail(String email) {
         this.email = email;
+    }
+
+    public String getCin() {
+        return cin;
+    }
+
+    public void setCin(String cin) {
+        this.cin = cin;
     }
 
     public String getPassword() {
@@ -279,6 +291,7 @@ public class Agent implements Serializable {
             ", firstName='" + getFirstName() + "'" +
             ", lastName='" + getLastName() + "'" +
             ", email='" + getEmail() + "'" +
+            ", cin='" + getCin() + "'" +
             ", password='" + getPassword() + "'" +
             ", phoneNumber='" + getPhoneNumber() + "'" +
             ", role='" + getRole() + "'" +
